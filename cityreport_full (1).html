@@ -1,0 +1,2371 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CityReport — Ideathon Epitech 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@400;500&family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── RESET ── */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#060608}
+::-webkit-scrollbar-thumb{background:#C8FF00;border-radius:2px}
+
+/* ── GLOBAL NAV ── */
+
+#g-nav{position:fixed;top:0;left:0;right:0;z-index:9999;background:rgba(6,6,8,.97);
+  border-bottom:1px solid rgba(200,255,0,.18);display:flex;align-items:center;
+  height:52px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.gn-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:15px;color:#C8FF00;
+  letter-spacing:.08em;padding:0 24px;border-right:1px solid rgba(255,255,255,.07);
+  height:100%;display:flex;align-items:center;flex-shrink:0;white-space:nowrap}
+.gn-tabs{display:flex;flex:1;height:100%}
+.gn-tab{background:transparent;border:none;border-right:1px solid rgba(255,255,255,.05);
+  color:rgba(255,255,255,.35);font-size:13px;font-weight:600;font-family:'DM Sans',sans-serif;
+  cursor:pointer;transition:all .2s;height:100%;flex:1;letter-spacing:.01em}
+.gn-tab:hover{color:rgba(255,255,255,.7);background:rgba(255,255,255,.04)}
+.gn-tab.act{color:#C8FF00;background:rgba(200,255,0,.08);border-bottom:2px solid #C8FF00}
+.g-section{display:none;padding-top:52px}
+.g-section.vis{display:block}
+
+
+/* ── PRESENTATION CSS ── */
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --lime:#C8FF00;
+  --red:#FF3B30;
+  --dark:#060608;
+  --card:#0E0E12;
+  --border:#1C1C24;
+  --muted:#555566;
+  --text:#EEEEF5;
+  --orange:#FF9500;
+}
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:var(--text);font-family:'Space Grotesk',sans-serif;overflow-x:hidden}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--dark)}
+::-webkit-scrollbar-thumb{background:var(--lime);border-radius:2px}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:52px;left:0;right:0;z-index:100;padding:1.25rem 3rem;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(20px);background:rgba(6,6,8,.85);border-bottom:1px solid rgba(255,255,255,.04)}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:.08em;color:var(--lime);display:flex;align-items:center;gap:.5rem}
+.nav-logo::before{content:'◈';font-size:.8rem}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;font-weight:500}
+.nav-links a:hover{color:var(--lime)}
+.nav-badge{background:rgba(200,255,0,.1);border:1px solid rgba(200,255,0,.25);color:var(--lime);font-size:.72rem;padding:.3rem .75rem;border-radius:2rem;letter-spacing:.1em;font-weight:600}
+@media(max-width:768px){.nav-links{display:none}.nav-badge{display:none}}
+
+/* ─── PROGRESS BAR ─── */
+#progress{position:fixed;top:52px;left:0;height:2px;background:var(--lime);z-index:200;transition:width .1s linear;box-shadow:0 0 8px var(--lime)}
+
+/* ─── SOMMAIRE (TOC) ─── */
+#toc{position:fixed;right:2rem;top:calc(50% + 26px);transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:.75rem}
+.toc-dot{width:6px;height:6px;border-radius:50%;background:var(--border);border:1px solid var(--muted);cursor:pointer;transition:all .25s;position:relative}
+.toc-dot:hover,.toc-dot.active{background:var(--lime);border-color:var(--lime);box-shadow:0 0 10px var(--lime)}
+.toc-dot::after{content:attr(data-label);position:absolute;right:1.2rem;top:50%;transform:translateY(-50%);font-size:.7rem;letter-spacing:.1em;white-space:nowrap;color:var(--muted);opacity:0;pointer-events:none;transition:opacity .2s;font-family:'JetBrains Mono',monospace}
+.toc-dot:hover::after{opacity:1}
+@media(max-width:1024px){#toc{display:none}}
+
+/* ─── HERO ─── */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;overflow:hidden;padding:8rem 2rem 4rem}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 50% at 50% 20%,rgba(200,255,0,.06) 0%,transparent 70%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,black 30%,transparent 100%)}
+.hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;color:var(--lime);margin-bottom:2rem;display:inline-flex;align-items:center;gap:.75rem;opacity:0;animation:fadeUp .8s .3s forwards}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';display:block;width:2.5rem;height:1px;background:var(--lime)}
+.hero-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(4.5rem,12vw,9rem);line-height:.88;letter-spacing:-.02em;margin-bottom:1.5rem;opacity:0;animation:fadeUp .8s .5s forwards}
+.hero-title .word-city{color:var(--text)}
+.hero-title .word-report{-webkit-text-stroke:1.5px var(--lime);color:transparent}
+.hero-sub{font-size:clamp(1rem,2vw,1.2rem);font-weight:300;color:rgba(238,238,245,.6);max-width:560px;line-height:1.9;margin-bottom:3rem;opacity:0;animation:fadeUp .8s .7s forwards}
+.hero-cta-group{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadeUp .8s .9s forwards}
+.btn{padding:.85rem 2rem;border-radius:.75rem;font-size:.88rem;font-weight:600;letter-spacing:.06em;cursor:pointer;transition:all .25s;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem}
+.btn-primary{background:var(--lime);color:#060608;border:1px solid var(--lime)}
+.btn-primary:hover{background:#d4ff1a;transform:translateY(-2px);box-shadow:0 10px 30px rgba(200,255,0,.25)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--muted);transform:translateY(-2px)}
+.hero-scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:.4;animation:bounce 2s ease-in-out infinite}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,transparent,var(--lime))}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── SECTIONS ─── */
+section{padding:7rem 3rem;position:relative}
+@media(max-width:768px){section{padding:5rem 1.5rem}}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-tag{font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--lime);margin-bottom:1rem;display:inline-flex;align-items:center;gap:.6rem}
+.section-tag::before{content:'';width:2rem;height:1px;background:var(--lime)}
+.section-h{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.5rem,5vw,4.5rem);line-height:.95;letter-spacing:-.02em;margin-bottom:1.5rem}
+.accent{color:var(--lime)}
+.red{color:var(--red)}
+.section-body{font-size:1.05rem;font-weight:300;color:rgba(238,238,245,.7);line-height:1.95;max-width:600px}
+.section-body strong{color:var(--text);font-weight:500}
+
+/* ─── REVEAL ─── */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-30px);transition:opacity .7s ease,transform .7s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+
+/* ─── SOMMAIRE SECTION ─── */
+#sommaire{background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:5rem 3rem}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;max-width:1100px;margin:2.5rem auto 0}
+.toc-item{background:rgba(255,255,255,.02);border:1px solid var(--border);border-radius:1rem;padding:1.5rem;cursor:pointer;transition:all .25s;text-decoration:none;display:block}
+.toc-item:hover{border-color:rgba(200,255,0,.3);background:rgba(200,255,0,.04);transform:translateY(-3px)}
+.toc-num{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted);margin-bottom:.75rem}
+.toc-label{font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:.4rem}
+.toc-desc{font-size:.82rem;color:var(--muted);line-height:1.6}
+.toc-arrow{color:var(--lime);font-size:.9rem;margin-top:.75rem;opacity:0;transition:opacity .2s}
+.toc-item:hover .toc-arrow{opacity:1}
+
+/* ─── STATS ─── */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;max-width:1100px;margin:0 auto}
+@media(max-width:640px){.stats-row{grid-template-columns:1fr}}
+.stat-box{background:var(--card);border:1px solid var(--border);border-radius:1.25rem;padding:2.5rem 2rem;position:relative;overflow:hidden}
+.stat-box::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 0 0,rgba(200,255,0,.06),transparent 60%)}
+.stat-value{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.5rem,5vw,4rem);color:var(--lime);line-height:1;margin-bottom:.5rem}
+.stat-label{font-size:.88rem;color:var(--muted);line-height:1.6}
+
+/* ─── PROBLÈMES ─── */
+.problems-list{max-width:1100px;margin:3rem auto 0}
+.prob-item{display:grid;grid-template-columns:5rem 1fr 420px;gap:2.5rem;padding:3rem 0;border-bottom:1px solid var(--border);align-items:center;opacity:0;transform:translateX(-30px);transition:opacity .7s ease,transform .7s ease}
+.prob-item.visible{opacity:1;transform:translateX(0)}
+.prob-num{font-family:'Syne',sans-serif;font-weight:800;font-size:4rem;color:var(--border);line-height:1}
+.prob-tag{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--red);margin-bottom:.6rem}
+.prob-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.8rem;margin-bottom:.75rem;line-height:1.1}
+.prob-desc{font-size:.95rem;color:rgba(238,238,245,.7);line-height:1.85;max-width:500px}
+.prob-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.ptag{font-size:.72rem;padding:.3rem .75rem;border-radius:2rem;background:rgba(255,59,48,.07);border:1px solid rgba(255,59,48,.18);color:#FF8A80}
+.prob-icon{font-size:2.5rem;margin-bottom:1rem}
+.prob-scene{width:100%;height:220px;border-radius:1rem;display:block;border:1px solid var(--border);background:#0d1120;flex-shrink:0}
+@media(max-width:900px){.prob-item{grid-template-columns:5rem 1fr;}.prob-scene{display:none}}
+@media(max-width:600px){.prob-item{grid-template-columns:1fr;gap:1rem}.prob-num{font-size:2.5rem}}
+
+/* ─── SOLUTION ─── */
+#solution{background:var(--dark)}
+.solution-intro-text{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(3rem,7vw,6rem);line-height:.92;letter-spacing:-.02em;margin-bottom:2rem}
+.sol-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3.5rem}
+@media(max-width:700px){.sol-cards{grid-template-columns:1fr}}
+.sol-card{background:var(--card);border:1px solid var(--border);border-radius:1.25rem;padding:2rem 1.75rem;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
+.sol-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 0 0,rgba(200,255,0,.05),transparent 55%)}
+.sol-card:hover{border-color:rgba(200,255,0,.3);transform:translateY(-4px)}
+.sol-num{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted);margin-bottom:1.25rem}
+.sol-icon{font-size:2rem;margin-bottom:1rem}
+.sol-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.5rem;margin-bottom:.75rem}
+.sol-desc{font-size:.9rem;color:var(--muted);line-height:1.7}
+
+/* ─── PHONE MOCKUP ─── */
+.phone-wrap{display:flex;justify-content:center;margin:3.5rem 0;perspective:800px}
+.phone{width:230px;height:460px;background:#0c0c10;border:2px solid #1e1e28;border-radius:3rem;position:relative;overflow:hidden;transform:rotateY(-18deg) rotateX(5deg);box-shadow:40px 40px 80px rgba(0,0,0,.8),-5px -5px 30px rgba(200,255,0,.05);animation:phoneFloat 6s ease-in-out infinite}
+@keyframes phoneFloat{0%,100%{transform:rotateY(-18deg) rotateX(5deg) translateY(0)}50%{transform:rotateY(-14deg) rotateX(7deg) translateY(-12px)}}
+.phone-notch{width:90px;height:24px;background:#060608;border-radius:0 0 16px 16px;position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:5}
+.phone-screen{padding:2.5rem 1.2rem 1.5rem;height:100%;display:flex;flex-direction:column;gap:.6rem}
+.ph-status{font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:.12em;color:var(--lime)}
+.ph-map-zone{flex:1;background:#111116;border-radius:1rem;position:relative;overflow:hidden}
+.ph-map-zone::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 18px,rgba(255,255,255,.02) 18px,rgba(255,255,255,.02) 19px),repeating-linear-gradient(90deg,transparent,transparent 18px,rgba(255,255,255,.02) 18px,rgba(255,255,255,.02) 19px)}
+.ph-pin{position:absolute;top:48%;left:54%;transform:translate(-50%,-50%);width:10px;height:10px;background:var(--lime);border-radius:50%;box-shadow:0 0 0 0 rgba(200,255,0,.5);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,255,0,.5)}70%{box-shadow:0 0 0 16px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.ph-info{background:#181820;border-radius:.7rem;padding:.6rem;font-size:.55rem;color:#555;display:flex;align-items:center;gap:.4rem}
+.ph-info .ic{color:var(--lime);font-size:.8rem}
+.ph-send{background:var(--lime);color:#060608;font-family:'Space Grotesk',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:.65rem;border-radius:.65rem}
+
+/* ─── DASHBOARD ─── */
+#dashboard{background:#0A0A0E}
+.dash-mockup{background:var(--card);border:1px solid var(--border);border-radius:1.5rem;overflow:hidden;margin-top:2.5rem}
+.dash-bar{background:#080810;border-bottom:1px solid var(--border);padding:1rem 1.5rem;display:flex;align-items:center;gap:.6rem}
+.db{width:10px;height:10px;border-radius:50%}
+.dash-name{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--muted);flex:1;text-align:center}
+.dash-content{padding:1.5rem;display:grid;grid-template-columns:2fr 1fr;gap:1.5rem}
+@media(max-width:640px){.dash-content{grid-template-columns:1fr}}
+.mini-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1.25rem}
+.kpi{background:#080810;border-radius:.75rem;padding:.9rem;border:1px solid var(--border)}
+.kpi-val{font-family:'Syne',sans-serif;font-weight:700;font-size:1.8rem;color:var(--lime);line-height:1}
+.kpi-lbl{font-size:.65rem;font-family:'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.25rem}
+.map-mock{background:#080810;border-radius:1rem;height:130px;border:1px solid var(--border);position:relative;overflow:hidden}
+.map-mock::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 20px,rgba(255,255,255,.02) 20px,rgba(255,255,255,.02) 21px),repeating-linear-gradient(90deg,transparent,transparent 20px,rgba(255,255,255,.02) 20px,rgba(255,255,255,.02) 21px)}
+.md{position:absolute;width:7px;height:7px;border-radius:50%;transform:translate(-50%,-50%)}
+.md.r{background:var(--red);box-shadow:0 0 6px var(--red)}
+.md.g{background:var(--lime);box-shadow:0 0 6px var(--lime)}
+.md.o{background:var(--orange);box-shadow:0 0 6px var(--orange)}
+.feed{display:flex;flex-direction:column;gap:.6rem}
+.fi{background:#080810;border:1px solid var(--border);border-radius:.75rem;padding:.75rem;display:flex;gap:.6rem;align-items:flex-start}
+.fi-ic{width:28px;height:28px;border-radius:.5rem;display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
+.fi-ic.r{background:rgba(255,59,48,.12)}
+.fi-ic.g{background:rgba(200,255,0,.08)}
+.fi-ic.o{background:rgba(255,149,0,.08)}
+.fi-title{font-size:.78rem;font-weight:500;margin-bottom:.15rem}
+.fi-meta{font-size:.68rem;color:var(--muted)}
+.fi-badge{display:inline-block;font-size:.6rem;padding:.2rem .5rem;border-radius:2rem;margin-top:.25rem;font-family:'JetBrains Mono',monospace}
+.fi-badge.open{background:rgba(255,59,48,.1);color:#FF8A80;border:1px solid rgba(255,59,48,.2)}
+.fi-badge.done{background:rgba(200,255,0,.07);color:var(--lime);border:1px solid rgba(200,255,0,.2)}
+.fi-badge.prog{background:rgba(255,149,0,.08);color:#FFAB40;border:1px solid rgba(255,149,0,.18)}
+
+/* ─── IMPACT / VISION ─── */
+#impact{background:var(--dark)}
+.impact-split{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+@media(max-width:768px){.impact-split{grid-template-columns:1fr}}
+.features-list{display:flex;flex-direction:column;gap:1rem;margin-top:2rem}
+.feat{display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;background:var(--card);border:1px solid var(--border);border-radius:.85rem;transition:border-color .25s}
+.feat:hover{border-color:rgba(200,255,0,.25)}
+.feat-ic{font-size:1.25rem;flex-shrink:0}
+.feat-text{font-size:.9rem;color:rgba(238,238,245,.8)}
+.feat-text strong{color:var(--text);font-weight:600;display:block;font-size:.95rem;margin-bottom:.1rem}
+
+/* ─── EQUIPE ─── */
+#equipe{background:#0A0A0E}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;margin-top:3rem}
+.team-card{background:var(--card);border:1px solid var(--border);border-radius:1.25rem;padding:2rem 1.5rem;text-align:center;transition:all .25s}
+.team-card:hover{border-color:rgba(200,255,0,.25);transform:translateY(-3px)}
+.team-avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,rgba(200,255,0,.2),rgba(200,255,0,.05));border:1px solid rgba(200,255,0,.2);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 1rem}
+.team-name{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:.25rem}
+.team-role{font-size:.8rem;color:var(--muted)}
+
+/* ─── TIMELINE ─── */
+#roadmap{background:var(--dark)}
+.timeline{position:relative;max-width:800px;margin:3rem auto 0;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--border)}
+.tl-item{position:relative;padding:0 0 3rem 2.5rem}
+.tl-dot{position:absolute;left:-5px;top:.4rem;width:10px;height:10px;border-radius:50%;background:var(--border);border:1px solid var(--muted);transition:all .3s}
+.tl-item.active .tl-dot{background:var(--lime);border-color:var(--lime);box-shadow:0 0 12px var(--lime)}
+.tl-phase{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+.tl-item.active .tl-phase{color:var(--lime)}
+.tl-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.25rem;margin-bottom:.4rem}
+.tl-desc{font-size:.9rem;color:var(--muted);line-height:1.7}
+
+/* ─── CONCLUSION ─── */
+#conclusion{background:var(--card);border-top:1px solid var(--border)}
+.conclusion-center{max-width:800px;margin:0 auto;text-align:center}
+.big-quote{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.5rem,5vw,4.5rem);line-height:1;letter-spacing:-.02em;margin:2rem 0}
+.quote-accent{color:var(--lime)}
+.conclusion-body{font-size:1.1rem;font-weight:300;color:rgba(238,238,245,.7);line-height:1.9;margin-bottom:3rem}
+.epitech-pill{display:inline-flex;align-items:center;gap:.75rem;border:1px solid var(--border);border-radius:2rem;padding:.85rem 2rem;font-size:.85rem;color:var(--muted)}
+.live-dot{width:7px;height:7px;background:var(--lime);border-radius:50%;box-shadow:0 0 8px var(--lime);animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+/* ─── FOOTER ─── */
+footer{padding:2rem 3rem;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--dark)}
+.footer-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:.9rem;color:var(--lime)}
+.footer-copy{font-size:.78rem;color:var(--muted);font-family:'JetBrains Mono',monospace}
+
+/* ─── ANIMATED BG ACCENTS ─── */
+.glow-orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(80px);opacity:.12}
+.orb1{width:400px;height:400px;background:var(--lime);top:-10%;left:-10%}
+.orb2{width:300px;height:300px;background:#00BFFF;bottom:10%;right:5%}
+
+/* ─── SEPARATOR ─── */
+.sep{height:1px;background:var(--border)}
+
+/* ─── INTRO SECTION ─── */
+#introduction{background:var(--dark)}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;max-width:1100px;margin:0 auto}
+@media(max-width:768px){.intro-grid{grid-template-columns:1fr;gap:3rem}}
+.city-canvas-wrap{height:380px;border-radius:1.25rem;overflow:hidden;border:1px solid var(--border);background:#080810;position:relative}
+#city3dCanvas{width:100%;height:100%;display:block}
+.context-badges{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
+.badge{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.08em;padding:.4rem .9rem;border-radius:2rem;border:1px solid var(--border);color:var(--muted)}
+.badge.hl{border-color:rgba(200,255,0,.3);color:var(--lime);background:rgba(200,255,0,.05)}
+
+
+/* ── APP CSS (scoped to #app-wrap) ── */
+
+
+#app-wrap{background:#040608;display:flex;justify-content:center;padding:28px 12px 40px;font-family:'DM Sans',sans-serif;min-height:calc(100vh - 52px);align-items:flex-start}
+.phone{width:375px;background:#0b0d1b;border-radius:46px;border:1.5px solid rgba(255,255,255,0.08);box-shadow:0 0 0 9px #030405,0 60px 120px rgba(0,0,0,.95);overflow:hidden;display:flex;flex-direction:column;margin:0 auto;min-height:820px}
+.sb{height:50px;padding:14px 26px 0;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.sb-time{font-size:13px;font-weight:600;color:rgba(255,255,255,.7)}
+.notch{width:88px;height:22px;background:#030405;border-radius:11px}
+.sb-r{font-size:11px;color:rgba(255,255,255,.45);letter-spacing:1px}
+
+/* shared */
+.lime{color:#C8FF00!important}
+.screen{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.scrollable{overflow-y:auto;flex:1}
+.scrollable::-webkit-scrollbar{display:none}
+.sec-title{font-size:10.5px;font-weight:600;color:rgba(255,255,255,.28);letter-spacing:.14em;text-transform:uppercase;padding:16px 22px 8px}
+.sep{height:1px;background:rgba(255,255,255,.05);margin:0 22px}
+
+/* bottom nav */
+.bnav{display:flex;border-top:1px solid rgba(255,255,255,.06);padding:10px 0 22px;flex-shrink:0;background:#0b0d1b}
+.bn{flex:1;text-align:center;cursor:pointer;padding:2px 0}
+.bn-ico{font-size:20px;line-height:1}
+.bn-lbl{font-size:8.5px;margin-top:3px;color:rgba(255,255,255,.28)}
+.bn.on .bn-lbl{color:#C8FF00;font-weight:600}
+.bn-bar{width:18px;height:3px;border-radius:2px;background:#C8FF00;margin:4px auto 0}
+
+/* header */
+.page-header{padding:18px 22px 14px;display:flex;align-items:center;gap:12px;flex-shrink:0}
+.back{width:36px;height:36px;border-radius:12px;background:rgba(255,255,255,.06);border:none;cursor:pointer;color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;transition:background .15s;flex-shrink:0}
+.back:hover{background:rgba(255,255,255,.1)}
+.page-hed{font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;line-height:1}
+.page-sub{font-size:10px;color:rgba(255,255,255,.3);margin-top:2px}
+
+/* HOME */
+.h-top{padding:20px 22px 0;display:flex;justify-content:space-between;align-items:flex-start}
+.h-greet{font-size:12px;color:rgba(255,255,255,.35);margin-bottom:4px}
+.h-name{font-family:'Bebas Neue',sans-serif;font-size:32px;color:#fff;line-height:1;letter-spacing:.5px}
+.avatar{width:44px;height:44px;border-radius:22px;background:#C8FF00;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:18px;color:#040608;flex-shrink:0}
+.alert{margin:14px 22px 0;background:rgba(255,59,48,.08);border:1px solid rgba(255,59,48,.2);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:9px}
+.adot{width:7px;height:7px;border-radius:50%;background:#FF3B30;flex-shrink:0;animation:blk 1.4s ease infinite}
+@keyframes blk{0%,100%{opacity:1}50%{opacity:.2}}
+.alert-txt{font-size:11px;color:rgba(255,255,255,.5);line-height:1.45}
+.alert-txt b{color:#fff;font-weight:500}
+.stats-row{display:flex;gap:8px;padding:16px 22px 0}
+.stat{flex:1;background:rgba(255,255,255,.04);border-radius:14px;padding:10px 8px;text-align:center;border:1px solid rgba(255,255,255,.05)}
+.stat-v{font-family:'Bebas Neue',sans-serif;font-size:22px;line-height:1}
+.stat-l{font-size:9px;color:rgba(255,255,255,.35);margin-top:2px;line-height:1.3}
+.cats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 22px}
+.cat-tile{background:rgba(255,255,255,.04);border-radius:14px;padding:12px 6px;text-align:center;cursor:pointer;border:1.5px solid transparent;transition:all .2s}
+.cat-tile:hover{background:rgba(255,255,255,.08);transform:translateY(-2px)}
+.cat-ico{font-size:22px;margin-bottom:6px;display:block}
+.cat-lbl{font-size:9.5px;font-weight:500;color:rgba(255,255,255,.45);line-height:1.3}
+.map-box{margin:0 22px;border-radius:18px;overflow:hidden;height:175px;position:relative;background:#0d1120;border:1px solid rgba(255,255,255,.07);cursor:pointer;transition:border-color .2s}
+.map-box:hover{border-color:rgba(200,255,0,.3)}
+.map-live{position:absolute;top:10px;left:10px;background:rgba(8,10,25,.9);border-radius:7px;padding:4px 10px;font-size:10px;color:rgba(255,255,255,.45);display:flex;align-items:center;gap:5px}
+.ldot{width:5px;height:5px;border-radius:50%;background:#C8FF00;animation:blk 1.4s ease infinite}
+.map-expand{position:absolute;top:10px;right:10px;background:rgba(200,255,0,.15);border-radius:7px;padding:4px 8px;font-size:10px;color:#C8FF00;font-weight:600}
+.recent-list{padding:0 22px}
+.r-item{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer;transition:opacity .15s}
+.r-item:hover{opacity:.75}
+.r-item:last-child{border-bottom:none}
+.rdot{width:8px;height:8px;border-radius:4px;flex-shrink:0}
+.r-info{flex:1;min-width:0}
+.r-lbl{font-size:12px;font-weight:500;color:#fff;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r-addr{font-size:10px;color:rgba(255,255,255,.3)}
+.r-badge{font-size:9px;font-weight:600;padding:3px 8px;border-radius:6px}
+.r-time{font-size:10px;color:rgba(255,255,255,.22);flex-shrink:0}
+.fab-wrap{padding:14px 22px 18px;flex-shrink:0}
+.fab{width:100%;padding:15px;background:#C8FF00;border:none;border-radius:17px;font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:.8px;color:#040608;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;transition:opacity .15s,transform .1s}
+.fab:active{transform:scale(.97);opacity:.85}
+
+/* CARTE */
+.full-map{flex:1;position:relative;background:#0d1120;overflow:hidden}
+.map-filter{display:flex;gap:6px;padding:12px 22px;overflow-x:auto;flex-shrink:0}
+.map-filter::-webkit-scrollbar{display:none}
+.mf{padding:7px 14px;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;border:1.5px solid transparent;transition:all .2s;white-space:nowrap;font-family:'DM Sans',sans-serif}
+.mf.all{background:rgba(200,255,0,.12);border-color:rgba(200,255,0,.4);color:#C8FF00}
+.mf:not(.all){background:rgba(255,255,255,.04);color:rgba(255,255,255,.45)}
+.mf:not(.all):hover{background:rgba(255,255,255,.08)}
+.map-detail-card{position:absolute;bottom:16px;left:16px;right:16px;background:#131624;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:transform .2s}
+.map-detail-card:hover{transform:translateY(-2px)}
+.mdc-ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.mdc-info{flex:1}
+.mdc-title{font-size:13px;font-weight:600;color:#fff;margin-bottom:2px}
+.mdc-sub{font-size:10px;color:rgba(255,255,255,.35)}
+.mdc-arr{color:rgba(255,255,255,.3);font-size:16px}
+
+/* MES RAPPORTS */
+.my-tabs{display:flex;gap:6px;padding:0 22px 14px;flex-shrink:0}
+.my-tab{flex:1;padding:9px;border-radius:12px;border:none;cursor:pointer;font-weight:600;font-size:11.5px;font-family:'DM Sans',sans-serif;transition:all .2s}
+.my-tab.on{background:#C8FF00;color:#040608}
+.my-tab.off{background:rgba(255,255,255,.05);color:rgba(255,255,255,.4)}
+.my-report{margin:0 22px 12px;background:rgba(255,255,255,.03);border-radius:16px;border:1px solid rgba(255,255,255,.06);overflow:hidden;cursor:pointer;transition:border-color .2s}
+.my-report:hover{border-color:rgba(200,255,0,.2)}
+.mr-top{display:flex;align-items:center;gap:10px;padding:14px 14px 10px}
+.mr-ico{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.mr-info{flex:1}
+.mr-title{font-size:13px;font-weight:600;color:#fff;margin-bottom:2px}
+.mr-addr{font-size:10px;color:rgba(255,255,255,.32)}
+.mr-badge{font-size:9px;font-weight:700;padding:3px 9px;border-radius:6px}
+.mr-bar{height:3px;background:rgba(255,255,255,.06);margin:0 14px 12px;border-radius:2px;overflow:hidden}
+.mr-bar-fill{height:100%;border-radius:2px}
+.mr-footer{display:flex;justify-content:space-between;align-items:center;padding:0 14px 12px}
+.mr-time{font-size:10px;color:rgba(255,255,255,.25)}
+.mr-ref{font-size:10px;color:rgba(255,255,255,.3);font-weight:500}
+
+/* PROFIL */
+.prof-hero{padding:22px 22px 18px;display:flex;align-items:center;gap:16px}
+.prof-avatar{width:64px;height:64px;border-radius:32px;background:#C8FF00;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:26px;color:#040608;border:2px solid rgba(200,255,0,.4);flex-shrink:0}
+.prof-name{font-family:'Bebas Neue',sans-serif;font-size:24px;color:#fff;line-height:1;margin-bottom:3px}
+.prof-city{font-size:11px;color:rgba(255,255,255,.38)}
+.prof-level{display:inline-flex;align-items:center;gap:5px;background:rgba(200,255,0,.1);border:1px solid rgba(200,255,0,.25);border-radius:8px;padding:3px 9px;font-size:10px;color:#C8FF00;font-weight:600;margin-top:6px}
+.xp-bar-wrap{margin:0 22px 18px}
+.xp-label{display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,.32);margin-bottom:6px}
+.xp-track{height:6px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden}
+.xp-fill{height:100%;background:#C8FF00;border-radius:3px;width:62%}
+.badges-row{display:flex;gap:8px;padding:0 22px;overflow-x:auto;padding-bottom:2px}
+.badges-row::-webkit-scrollbar{display:none}
+.badge-card{background:rgba(255,255,255,.04);border-radius:14px;padding:12px 14px;text-align:center;border:1px solid rgba(255,255,255,.06);flex-shrink:0;width:85px}
+.badge-ico{font-size:26px;margin-bottom:5px;display:block}
+.badge-name{font-size:9px;color:rgba(255,255,255,.45);line-height:1.3}
+.badge-card.lit{border-color:rgba(200,255,0,.3);background:rgba(200,255,0,.06)}
+.badge-card.lit .badge-name{color:#C8FF00}
+.prof-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 22px}
+.ps{background:rgba(255,255,255,.04);border-radius:14px;padding:14px;border:1px solid rgba(255,255,255,.06)}
+.ps-val{font-family:'Bebas Neue',sans-serif;font-size:26px;color:#fff;line-height:1;margin-bottom:3px}
+.ps-lbl{font-size:10px;color:rgba(255,255,255,.35)}
+.prof-row{display:flex;align-items:center;gap:13px;padding:13px 22px;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer;transition:opacity .15s}
+.prof-row:hover{opacity:.7}
+.prof-row-ico{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.prof-row-lbl{flex:1;font-size:13px;color:#fff;font-weight:500}
+.prof-row-arr{color:rgba(255,255,255,.25);font-size:14px}
+
+/* SIGNALEMENT */
+.prog-dots{display:flex;gap:6px;align-items:center;padding:0 22px 18px;flex-shrink:0}
+.pd{height:4px;border-radius:2px;transition:all .35s ease;flex-shrink:0}
+.pd.done{background:#C8FF00;width:20px}
+.pd.cur{background:#C8FF00;width:32px;opacity:.6}
+.pd.todo{background:rgba(255,255,255,.1);width:20px}
+.step-body{flex:1;overflow-y:auto;padding:0 22px 16px}
+.step-body::-webkit-scrollbar{display:none}
+.s-hed{font-family:'Bebas Neue',sans-serif;font-size:27px;color:#fff;line-height:1;margin-bottom:4px}
+.s-sub{font-size:12px;color:rgba(255,255,255,.35);margin-bottom:20px;line-height:1.55}
+.cat-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat2{padding:16px 12px;border-radius:18px;border:2px solid transparent;cursor:pointer;background:rgba(255,255,255,.04);transition:all .2s;outline:none;text-align:left}
+.cat2:hover{background:rgba(255,255,255,.07)}
+.cat2-ico{font-size:28px;margin-bottom:8px;display:block}
+.cat2-name{font-size:12px;font-weight:600;line-height:1.3;margin-bottom:3px}
+.cat2-desc{font-size:10px;color:rgba(255,255,255,.3);line-height:1.4}
+.photo-zone{width:100%;height:148px;border-radius:18px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;transition:all .25s;border:2px dashed rgba(255,255,255,.12);background:rgba(255,255,255,.03);margin-bottom:14px;outline:none}
+.photo-zone.taken{border:2px solid #C8FF00;background:rgba(200,255,0,.05)}
+.photo-ico{font-size:36px}
+.photo-lbl{font-size:13px;font-weight:500}
+.photo-hint{font-size:10px;color:rgba(255,255,255,.3)}
+textarea{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 14px;color:#fff;font-size:13px;font-family:'DM Sans',sans-serif;resize:none;outline:none;height:76px;transition:border-color .2s}
+textarea:focus{border-color:rgba(200,255,0,.35)}
+textarea::placeholder{color:rgba(255,255,255,.2)}
+.loc-map{width:100%;height:148px;border-radius:18px;overflow:hidden;position:relative;background:#0d1120;border:1px solid rgba(255,255,255,.07);margin-bottom:14px}
+.loc-pulse{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:28px;border:2px solid rgba(200,255,0,.3);animation:lp 1.5s ease infinite}
+@keyframes lp{0%,100%{opacity:.7;transform:translate(-50%,-50%) scale(1)}50%{opacity:.15;transform:translate(-50%,-50%) scale(1.4)}}
+.loc-pin{position:absolute;top:50%;left:50%;transform:translate(-50%,-68%);font-size:28px}
+.loc-info{background:rgba(255,255,255,.04);border-radius:14px;padding:14px;border:1px solid rgba(255,255,255,.06)}
+.li-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.li-row:last-child{border-bottom:none}
+.li-ico{font-size:15px;flex-shrink:0;padding-top:2px}
+.li-k{font-size:10px;color:rgba(255,255,255,.3);margin-bottom:2px}
+.li-v{font-size:12px;font-weight:500;color:#fff}
+.recap-card{background:rgba(255,255,255,.04);border-radius:18px;border:1px solid rgba(255,255,255,.06);overflow:hidden;margin-bottom:14px}
+.rr{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.05)}
+.rr:last-child{border-bottom:none}
+.rr-ico{font-size:17px;flex-shrink:0;padding-top:1px}
+.rr-k{font-size:10px;color:rgba(255,255,255,.3);margin-bottom:2px}
+.rr-v{font-size:12px;font-weight:500;color:#fff}
+.insight{background:rgba(200,255,0,.06);border:1px solid rgba(200,255,0,.2);border-radius:12px;padding:12px 14px;margin-bottom:20px;display:flex;gap:9px}
+.ins-ico{font-size:15px;flex-shrink:0;padding-top:1px}
+.ins-txt{font-size:11px;color:rgba(255,255,255,.48);line-height:1.55}
+.ins-txt span{color:#C8FF00;font-weight:500}
+.next{width:100%;padding:15px;background:#C8FF00;border:none;border-radius:17px;font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:.8px;color:#040608;cursor:pointer;transition:opacity .15s,transform .1s;flex-shrink:0}
+.next:active{transform:scale(.97);opacity:.85}
+.next:disabled{opacity:.3;background:#555;color:#333;cursor:default}
+.next-wrap{padding:0 22px 20px;flex-shrink:0}
+
+/* SUCCESS */
+.success{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:36px 26px;text-align:center}
+.s-ring{width:90px;height:90px;border-radius:45px;border:2px solid #C8FF00;background:rgba(200,255,0,.08);display:flex;align-items:center;justify-content:center;margin-bottom:22px;font-size:42px}
+.s-big{font-family:'Bebas Neue',sans-serif;font-size:34px;color:#fff;line-height:1;margin-bottom:8px}
+.s-desc{font-size:13px;color:rgba(255,255,255,.38);line-height:1.7;margin-bottom:18px}
+.s-ref{background:rgba(200,255,0,.07);border:1px solid rgba(200,255,0,.2);border-radius:14px;padding:14px 18px;width:100%;margin-bottom:18px;text-align:left}
+.s-ref-l{font-size:10px;color:rgba(255,255,255,.3);margin-bottom:4px}
+.s-ref-v{font-family:'Bebas Neue',sans-serif;font-size:22px;color:#C8FF00;letter-spacing:2px}
+.s-ref-e{font-size:10px;color:rgba(255,255,255,.26);margin-top:3px}
+.s-rewards{display:flex;gap:10px;width:100%;margin-bottom:22px}
+.s-rew{flex:1;background:rgba(255,255,255,.04);border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,.07);text-align:center}
+.s-rew-v{font-family:'Bebas Neue',sans-serif;font-size:22px;margin-bottom:3px}
+.s-rew-l{font-size:9.5px;color:rgba(255,255,255,.34)}
+.s-home{width:100%;padding:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;cursor:pointer;color:rgba(255,255,255,.6);font-weight:600;font-size:14px;font-family:'DM Sans',sans-serif;transition:background .2s}
+.s-home:hover{background:rgba(255,255,255,.1)}
+
+/* DETAIL PAGE */
+.det-img{height:180px;background:#0d1120;position:relative;margin:0 22px;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.08);flex-shrink:0}
+.det-body{padding:16px 22px}
+.det-title{font-family:'Bebas Neue',sans-serif;font-size:26px;color:#fff;line-height:1;margin-bottom:6px}
+.det-addr{font-size:12px;color:rgba(255,255,255,.38);margin-bottom:14px}
+.det-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:8px;font-size:11px;font-weight:700;margin-bottom:16px}
+.det-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.det-info-tile{background:rgba(255,255,255,.04);border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,.06)}
+.dit-k{font-size:9.5px;color:rgba(255,255,255,.3);margin-bottom:3px}
+.dit-v{font-size:12px;font-weight:500;color:#fff}
+.det-desc{font-size:12px;color:rgba(255,255,255,.45);line-height:1.7;margin-bottom:14px}
+.vote-big{width:100%;padding:14px;border-radius:15px;border:none;cursor:pointer;font-size:14px;font-weight:700;font-family:'DM Sans',sans-serif;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+
+
+/* ── DASHBOARD CSS (scoped to #dash-wrap) ── */
+
+
+#dash-wrap{background:#070910;color:#eeeef5;font-family:'DM Sans',sans-serif;min-height:calc(100vh - 52px)}
+.layout{display:flex;min-height:100vh}
+
+.sidebar{width:200px;background:#0b0d1b;border-right:1px solid #151520;display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:0;height:100vh}
+.logo{padding:18px 16px 14px;border-bottom:1px solid #151520}
+.logo-t{font-family:'Bebas Neue',sans-serif;font-size:18px;color:#C8FF00}
+.logo-s{font-size:9px;color:rgba(255,255,255,.25);font-family:'JetBrains Mono',monospace;margin-top:1px}
+.nav{padding:10px 8px;flex:1}
+.ni{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:10px;margin-bottom:2px;cursor:pointer;font-size:12px;color:rgba(255,255,255,.38);font-weight:500;transition:all .15s;border:1px solid transparent;position:relative}
+.ni:hover{color:rgba(255,255,255,.7);background:rgba(255,255,255,.04)}
+.ni.on{color:#C8FF00;background:rgba(200,255,0,.09);border-color:rgba(200,255,0,.18)}
+.ni-ico{font-size:14px;width:16px;text-align:center}
+.ni-count{margin-left:auto;background:rgba(255,59,48,.2);color:#FF8A80;font-size:9px;padding:1px 6px;border-radius:8px;font-family:'JetBrains Mono',monospace}
+.ni-count.g{background:rgba(200,255,0,.15);color:#C8FF00}
+.sb-user{padding:12px;border-top:1px solid #151520;display:flex;align-items:center;gap:8px}
+.sb-av{width:30px;height:30px;border-radius:15px;background:#C8FF00;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:12px;color:#070910;flex-shrink:0}
+.sb-nm{font-size:11px;font-weight:500;color:rgba(255,255,255,.6)}
+.sb-rl{font-size:9px;color:rgba(255,255,255,.25);font-family:'JetBrains Mono',monospace}
+
+.main{flex:1;display:flex;flex-direction:column;min-height:100vh;overflow:hidden}
+.topbar{padding:14px 22px;border-bottom:1px solid #151520;background:#0b0d1b;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;position:sticky;top:0;z-index:20}
+.tb-title{font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;line-height:1}
+.tb-sub{font-size:10px;color:rgba(255,255,255,.28);font-family:'JetBrains Mono',monospace;margin-top:2px}
+.live-pill{display:flex;align-items:center;gap:5px;font-size:10px;color:#C8FF00;font-family:'JetBrains Mono',monospace;background:rgba(200,255,0,.08);border:1px solid rgba(200,255,0,.2);padding:5px 10px;border-radius:8px}
+.ldot{width:6px;height:6px;border-radius:50%;background:#C8FF00;animation:blink 1.4s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+
+/* TOAST */
+.toast-wrap{position:fixed;top:16px;right:16px;z-index:999;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:#0f1120;border:1px solid rgba(200,255,0,.3);border-radius:10px;padding:10px 16px;font-size:12px;color:#fff;display:flex;align-items:center;gap:8px;opacity:0;transform:translateX(20px);transition:all .3s;pointer-events:none;max-width:280px}
+.toast.show{opacity:1;transform:translateX(0)}
+.toast.error{border-color:rgba(255,59,48,.3)}
+
+/* MODAL OVERLAY */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.overlay.show{opacity:1;pointer-events:all}
+.modal{background:#0f1120;border:1px solid #1c1c28;border-radius:18px;width:460px;max-width:95vw;overflow:hidden;transform:translateY(12px);transition:transform .25s}
+.overlay.show .modal{transform:translateY(0)}
+.modal-head{padding:16px 20px;border-bottom:1px solid #151520;display:flex;align-items:center;justify-content:space-between}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:20px;color:#fff}
+.modal-close{width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.06);border:none;cursor:pointer;color:rgba(255,255,255,.5);font-size:16px;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.modal-close:hover{background:rgba(255,255,255,.12)}
+.modal-body{padding:18px 20px}
+.modal-section{margin-bottom:14px}
+.modal-label{font-size:10px;color:rgba(255,255,255,.3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+.modal-desc{font-size:12px;color:rgba(255,255,255,.6);line-height:1.6;background:rgba(255,255,255,.03);border:1px solid #151520;border-radius:8px;padding:10px 12px}
+.agents-list{display:flex;flex-direction:column;gap:6px}
+.agent-opt{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;border:1px solid #151520;cursor:pointer;transition:all .15s;background:rgba(255,255,255,.02)}
+.agent-opt:hover{border-color:rgba(200,255,0,.3);background:rgba(200,255,0,.05)}
+.agent-opt.selected{border-color:#C8FF00;background:rgba(200,255,0,.08)}
+.agent-av{width:28px;height:28px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:11px;color:#070910;flex-shrink:0}
+.agent-name{font-size:12px;font-weight:500;color:#fff;flex:1}
+.agent-status{font-size:9px;padding:2px 7px;border-radius:5px;font-family:'JetBrains Mono',monospace}
+.modal-actions{display:flex;gap:8px;padding:14px 20px;border-top:1px solid #151520}
+.m-btn{flex:1;padding:10px;border-radius:10px;border:none;cursor:pointer;font-size:12px;font-weight:600;font-family:'DM Sans',sans-serif;transition:all .15s}
+.m-primary{background:#C8FF00;color:#070910}
+.m-primary:hover{opacity:.85}
+.m-primary:disabled{opacity:.3;cursor:default}
+.m-ghost{background:rgba(255,255,255,.05);color:rgba(255,255,255,.45);border:1px solid #151520}
+.m-ghost:hover{background:rgba(255,255,255,.09);color:rgba(255,255,255,.7)}
+.m-danger{background:rgba(255,59,48,.1);color:#FF8A80;border:1px solid rgba(255,59,48,.2)}
+.m-danger:hover{background:rgba(255,59,48,.18)}
+
+/* ESCALADE MODAL */
+.esc-options{display:flex;flex-direction:column;gap:6px}
+.esc-opt{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid #151520;cursor:pointer;transition:all .15s;background:rgba(255,255,255,.02)}
+.esc-opt:hover{border-color:rgba(255,149,0,.3);background:rgba(255,149,0,.05)}
+.esc-opt.selected{border-color:#FF9500;background:rgba(255,149,0,.08)}
+.esc-ico{font-size:18px;flex-shrink:0}
+.esc-title{font-size:12px;font-weight:500;color:#fff;margin-bottom:2px}
+.esc-desc{font-size:10px;color:rgba(255,255,255,.35)}
+
+/* CONFIRM MODAL */
+.confirm-ico{font-size:40px;text-align:center;margin-bottom:12px}
+.confirm-msg{font-size:13px;color:rgba(255,255,255,.6);line-height:1.6;text-align:center}
+.confirm-msg strong{color:#fff}
+
+/* TABS */
+.tabs{display:flex;gap:0;border-bottom:1px solid #151520;flex-shrink:0;padding:0 22px}
+.tab{padding:12px 16px;font-size:12px;font-weight:500;cursor:pointer;color:rgba(255,255,255,.35);border-bottom:2px solid transparent;transition:all .15s;display:flex;align-items:center;gap:6px}
+.tab:hover{color:rgba(255,255,255,.65)}
+.tab.on{color:#C8FF00;border-bottom-color:#C8FF00}
+.tab-count{font-size:9px;background:rgba(255,255,255,.08);padding:1px 6px;border-radius:8px;font-family:'JetBrains Mono',monospace}
+.tab.on .tab-count{background:rgba(200,255,0,.15);color:#C8FF00}
+
+/* FILTERS */
+.filters{padding:12px 22px;border-bottom:1px solid #151520;display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex-shrink:0}
+.chip{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:500;cursor:pointer;border:1px solid #151520;color:rgba(255,255,255,.38);background:transparent;font-family:'DM Sans',sans-serif;transition:all .15s}
+.chip:hover{border-color:rgba(255,255,255,.18);color:rgba(255,255,255,.65)}
+.chip.on{background:rgba(200,255,0,.1);border-color:rgba(200,255,0,.3);color:#C8FF00}
+.chip[data-cat="road"].on{background:rgba(255,107,53,.1);border-color:rgba(255,107,53,.3);color:#FF6B35}
+.chip[data-cat="light"].on{background:rgba(255,213,102,.1);border-color:rgba(255,213,102,.3);color:#FFD166}
+.chip[data-cat="waste"].on{background:rgba(200,255,0,.1);border-color:rgba(200,255,0,.3);color:#C8FF00}
+.chip[data-cat="flood"].on{background:rgba(91,196,245,.1);border-color:rgba(91,196,245,.3);color:#5BC4F5}
+.sort-wrap{margin-left:auto;display:flex;align-items:center;gap:6px}
+.sort-lbl{font-size:10px;color:rgba(255,255,255,.25);font-family:'JetBrains Mono',monospace}
+.srt{padding:5px 11px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid #151520;font-family:'DM Sans',sans-serif;transition:all .15s}
+.srt.on{background:rgba(200,255,0,.1);border-color:rgba(200,255,0,.3);color:#C8FF00}
+.srt:not(.on){background:transparent;color:rgba(255,255,255,.32)}
+.srt:not(.on):hover{background:rgba(255,255,255,.04);color:rgba(255,255,255,.6)}
+
+/* SUMMARY */
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:14px 22px;flex-shrink:0}
+.sc{background:#0f1120;border:1px solid #151520;border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:10px}
+.sc-ico{font-size:20px}
+.sc-v{font-family:'Bebas Neue',sans-serif;font-size:22px;line-height:1}
+.sc-l{font-size:9px;color:rgba(255,255,255,.28);margin-top:1px;font-family:'JetBrains Mono',monospace}
+
+/* LIST */
+.list-wrap{flex:1;overflow-y:auto;padding:14px 22px}
+.list-wrap::-webkit-scrollbar{width:3px}
+.list-wrap::-webkit-scrollbar-thumb{background:#C8FF00;border-radius:2px}
+
+/* REPORT CARD */
+.rc{background:#0f1120;border:1px solid #151520;border-radius:14px;margin-bottom:10px;overflow:hidden;transition:border-color .2s}
+.rc.expanded{border-color:rgba(200,255,0,.25)}
+.rc-top{display:flex;align-items:center;gap:12px;padding:13px 16px;cursor:pointer}
+.rc-top:hover .rc-title{color:#C8FF00}
+.rc-rank{font-family:'Bebas Neue',sans-serif;font-size:22px;color:rgba(255,255,255,.1);width:28px;text-align:center;line-height:1;flex-shrink:0}
+.rc-rank.g{color:#FFD166}.rc-rank.s{color:rgba(255,255,255,.4)}.rc-rank.b{color:#FF6B35}
+.rc-ico{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.rc-info{flex:1;min-width:0}
+.rc-title{font-size:13px;font-weight:600;color:#fff;margin-bottom:2px;transition:color .15s}
+.rc-addr{font-size:10px;color:rgba(255,255,255,.3);font-family:'JetBrains Mono',monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:5px}
+.rc-tags{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.tag{font-size:9px;padding:2px 7px;border-radius:5px;font-family:'JetBrains Mono',monospace;font-weight:500}
+.rc-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0}
+.vote-box{text-align:center;background:rgba(255,255,255,.04);border:1px solid #151520;border-radius:10px;padding:5px 10px;min-width:50px}
+.vote-n{font-family:'Bebas Neue',sans-serif;font-size:20px;line-height:1}
+.vote-l{font-size:8px;color:rgba(255,255,255,.25);font-family:'JetBrains Mono',monospace}
+.rc-time{font-size:9px;color:rgba(255,255,255,.2);font-family:'JetBrains Mono',monospace}
+.rc-bar{height:2px;background:#151520;margin:0 16px;border-radius:1px;overflow:hidden}
+.rc-bar-fill{height:100%;border-radius:1px}
+
+/* EXPANDED */
+.rc-expand{display:none;border-top:1px solid #151520;background:#0c0e1c;padding:14px 16px}
+.rc.expanded .rc-expand{display:block}
+.exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.eg{background:#0f1120;border:1px solid #151520;border-radius:9px;padding:9px 11px}
+.eg-k{font-size:9px;color:rgba(255,255,255,.25);font-family:'JetBrains Mono',monospace;margin-bottom:3px;text-transform:uppercase;letter-spacing:.09em}
+.eg-v{font-size:12px;font-weight:500;color:#fff}
+.exp-desc{font-size:11px;color:rgba(255,255,255,.45);line-height:1.65;margin-bottom:12px}
+.exp-history{margin-bottom:12px}
+.eh-title{font-size:9px;color:rgba(255,255,255,.25);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.09em;margin-bottom:6px}
+.eh-item{display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;font-size:10px}
+.eh-dot{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.2);flex-shrink:0;margin-top:3px}
+.eh-txt{color:rgba(255,255,255,.4);line-height:1.4}
+.eh-when{color:rgba(255,255,255,.2);font-family:'JetBrains Mono',monospace;font-size:9px;margin-left:4px}
+.exp-actions{display:flex;gap:7px;flex-wrap:wrap}
+.ea{padding:8px 14px;border-radius:9px;border:none;cursor:pointer;font-size:11px;font-weight:600;font-family:'DM Sans',sans-serif;transition:all .15s}
+.ea-primary{background:#C8FF00;color:#070910}
+.ea-primary:hover{opacity:.85}
+.ea-warn{background:rgba(255,149,0,.12);color:#FFAB40;border:1px solid rgba(255,149,0,.2)}
+.ea-warn:hover{background:rgba(255,149,0,.2)}
+.ea-ghost{background:rgba(255,255,255,.05);color:rgba(255,255,255,.45);border:1px solid #151520}
+.ea-ghost:hover{background:rgba(255,255,255,.09);color:rgba(255,255,255,.7)}
+.ea-done{background:rgba(200,255,0,.1);color:#C8FF00;border:1px solid rgba(200,255,0,.2)}
+.ea-done:hover{background:rgba(200,255,0,.18)}
+.ea-danger{background:rgba(255,59,48,.1);color:#FF8A80;border:1px solid rgba(255,59,48,.2)}
+.ea-danger:hover{background:rgba(255,59,48,.18)}
+.ea:disabled{opacity:.3;cursor:default}
+
+.empty-state{text-align:center;padding:60px 20px;color:rgba(255,255,255,.2);font-size:13px}
+
+</style>
+</head>
+<body>
+
+
+<div id="g-nav">
+  <div class="gn-logo">◈ CityReport</div>
+  <div class="gn-tabs">
+    <button class="gn-tab" id="tab-pres">📄 Présentation</button>
+    <button class="gn-tab" id="tab-app">📱 App Citoyens</button>
+    <button class="gn-tab" id="tab-dash">🏛 Dashboard Mairie</button>
+  </div>
+</div>
+
+
+<!-- ══ PRESENTATION ══ -->
+<div id="sec-pres" class="g-section">
+
+
+<!-- PROGRESS -->
+<div id="progress"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">CityReport</div>
+  <ul class="nav-links">
+    <li><a href="#sommaire">Sommaire</a></li>
+    <li><a href="#introduction">Introduction</a></li>
+    <li><a href="#problemes">Problèmes</a></li>
+    <li><a href="#solution">Solution</a></li>
+    <li><a href="#dashboard">Dashboard</a></li>
+    <li><a href="#conclusion">Conclusion</a></li>
+  </ul>
+  <div class="nav-badge">Ideathon Epitech 2026</div>
+</nav>
+
+<!-- TOC DOTS -->
+<div id="toc">
+  <div class="toc-dot" data-section="hero" data-label="Accueil"></div>
+  <div class="toc-dot" data-section="sommaire" data-label="Sommaire"></div>
+  <div class="toc-dot" data-section="introduction" data-label="Introduction"></div>
+  <div class="toc-dot" data-section="problemes" data-label="Problèmes"></div>
+  <div class="toc-dot" data-section="solution" data-label="Solution"></div>
+  <div class="toc-dot" data-section="dashboard" data-label="Dashboard"></div>
+  <div class="toc-dot" data-section="impact" data-label="Impact"></div>
+  <div class="toc-dot" data-section="roadmap" data-label="Roadmap"></div>
+  <div class="toc-dot" data-section="conclusion" data-label="Conclusion"></div>
+</div>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="glow-orb orb1"></div>
+  <div class="hero-eyebrow">Ideathon Epitech 2026 — Présentation officielle</div>
+  <h1 class="hero-title">
+    <span class="word-city">CITY</span><br>
+    <span class="word-report">REPORT</span>
+  </h1>
+  <p class="hero-sub">Quand votre ville souffre en silence, nous donnons aux citoyens béninois le pouvoir de parler — et aux mairies celui d'agir.</p>
+  <div class="hero-cta-group">
+    <a href="#introduction" class="btn btn-primary">Découvrir le projet →</a>
+    <a href="#sommaire" class="btn btn-ghost">Sommaire</a>
+  </div>
+  <div class="hero-scroll-hint">
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ══ SOMMAIRE ══ -->
+<section id="sommaire">
+  <div class="section-inner">
+    <div class="section-tag reveal">Table des matières</div>
+    <h2 class="section-h reveal">Sommaire</h2>
+    <div class="toc-grid">
+      <a href="#introduction" class="toc-item reveal">
+        <div class="toc-num">01 —</div>
+        <div class="toc-label">Introduction</div>
+        <div class="toc-desc">Le contexte de Cotonou et des villes béninoises, et la genèse du projet CityReport.</div>
+        <div class="toc-arrow">→</div>
+      </a>
+      <a href="#problemes" class="toc-item reveal" style="transition-delay:.1s">
+        <div class="toc-num">02 —</div>
+        <div class="toc-label">Les Problèmes</div>
+        <div class="toc-desc">4 fléaux urbains que vivent chaque jour les habitants de Cotonou et Abomey-Calavi sans canal de remontée.</div>
+        <div class="toc-arrow">→</div>
+      </a>
+      <a href="#solution" class="toc-item reveal" style="transition-delay:.2s">
+        <div class="toc-num">03 —</div>
+        <div class="toc-label">La Solution</div>
+        <div class="toc-desc">CityReport : une app mobile qui connecte citoyens béninois et mairies en 3 gestes.</div>
+        <div class="toc-arrow">→</div>
+      </a>
+      <a href="#dashboard" class="toc-item reveal" style="transition-delay:.3s">
+        <div class="toc-num">04 —</div>
+        <div class="toc-label">Dashboard Municipalité</div>
+        <div class="toc-desc">Interface temps réel pour les agents des mairies du Bénin : visualiser, prioriser, agir.</div>
+        <div class="toc-arrow">→</div>
+      </a>
+      <a href="#impact" class="toc-item reveal" style="transition-delay:.4s">
+        <div class="toc-num">05 —</div>
+        <div class="toc-label">Impact & Vision</div>
+        <div class="toc-desc">La portée du projet au Bénin et la nouvelle relation citoyens–ville que nous construisons.</div>
+        <div class="toc-arrow">→</div>
+      </a>
+      <a href="#roadmap" class="toc-item reveal" style="transition-delay:.5s">
+        <div class="toc-num">06 —</div>
+        <div class="toc-label">Roadmap</div>
+        <div class="toc-desc">Les étapes de développement : de l'Ideathon au déploiement dans toutes les communes du Bénin.</div>
+        <div class="toc-arrow">→</div>
+      </a>
+      <a href="#conclusion" class="toc-item reveal" style="transition-delay:.6s">
+        <div class="toc-num">07 —</div>
+        <div class="toc-label">Conclusion</div>
+        <div class="toc-desc">Des villes béninoises qui s'écoutent — chaque signalement est une promesse tenue.</div>
+        <div class="toc-arrow">→</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ══ STATS BAND ══ -->
+<section style="padding:4rem 3rem;background:#0A0A0E">
+  <div class="stats-row">
+    <div class="stat-box reveal">
+      <div class="stat-value" id="stat1">0</div>
+      <div class="stat-label">Accidents liés aux infrastructures défectueuses signalés par an au Bénin</div>
+    </div>
+    <div class="stat-box reveal" style="transition-delay:.15s">
+      <div class="stat-value" id="stat2">0</div>
+      <div class="stat-label">Délai moyen avant qu'un problème urbain soit signalé à la mairie de Cotonou</div>
+    </div>
+    <div class="stat-box reveal" style="transition-delay:.3s">
+      <div class="stat-value" id="stat3">0</div>
+      <div class="stat-label">Des habitants de Cotonou ne savent pas à qui signaler un problème dans leur rue</div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ══ INTRODUCTION ══ -->
+<section id="introduction">
+  <div class="intro-grid">
+    <div class="reveal-left">
+      <div class="section-tag">01 — Introduction</div>
+      <h2 class="section-h">Cotonou <span class="red">blessée</span> par ses rues</h2>
+      <p class="section-body">
+        Chaque jour, des milliers de Béninois circulent sur des routes éventrées à Akpakpa, sous des lampadaires éteints à Cadjehoun, à travers des quartiers inondés à Abomey-Calavi. Ce ne sont pas des faits divers isolés — c'est une <strong>réalité structurelle</strong> dans nos villes en pleine croissance.
+        <br><br>
+        Un nid-de-poule sur la route de l'Aéroport provoque un accident de moto. Un lampadaire mort à Jonquet favorise une agression. Un caniveau bouché à Fidjrossè transforme une rue en rivière. Ces incidents sont <strong>prévisibles, évitables</strong> — mais personne ne les signale, et personne ne les répare à temps.
+        <br><br>
+        CityReport est né de ce constat simple : <strong>le problème n'est pas l'absence de volonté des mairies béninoises, mais l'absence d'information.</strong>
+      </p>
+      <div class="context-badges">
+        <span class="badge hl">🇧🇯 Bénin</span>
+        <span class="badge hl">🏙️ Cotonou · Calavi · Porto-Novo</span>
+        <span class="badge">Infrastructure urbaine</span>
+        <span class="badge">Signalement citoyen</span>
+        <span class="badge">GovTech</span>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="city-canvas-wrap">
+        <canvas id="city3dCanvas"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ══ PROBLÈMES ══ -->
+<section id="problemes" style="background:#0A0A0E">
+  <div class="section-inner">
+    <div class="section-tag reveal">02 — Les problèmes</div>
+    <h2 class="section-h reveal">Ce que <span class="accent">voient</span> les citoyens.<br>Ce que <span class="red">ignore</span> la mairie.</h2>
+    <div class="problems-list">
+
+      <div class="prob-item">
+        <div class="prob-num">01</div>
+        <div>
+          <div class="prob-tag">⚠ Danger immédiat</div>
+          <div class="prob-icon">🛣️</div>
+          <h3 class="prob-title">Routes & Chaussées Dégradées</h3>
+          <p class="prob-desc">De Godomey à Akpakpa, les fissures et dégradations de la chaussée ne sont pas de simples gênes. Elles causent des accidents mortels de motos-taxis, détruisent les véhicules, et paralysent des quartiers entiers. Une route dégradée non signalée à la mairie de Cotonou peut rester dans cet état pendant des mois — voire des années.</p>
+          <div class="prob-tags">
+            <span class="ptag">Accidents de zemidjan</span>
+            <span class="ptag">Dommages véhicules</span>
+            <span class="ptag">Ralentissement du trafic</span>
+          </div>
+        </div>
+        <canvas class="prob-scene" id="scene-road"></canvas>
+      </div>
+
+      <div class="prob-item" style="transition-delay:.1s">
+        <div class="prob-num">02</div>
+        <div>
+          <div class="prob-tag">⚠ Risque sécuritaire</div>
+          <div class="prob-icon">💡</div>
+          <h3 class="prob-title">Lampadaires en Panne</h3>
+          <p class="prob-desc">L'obscurité est un terrain fertile pour l'insécurité à Cotonou. Des quartiers entiers de Jonquet, Haie Vive ou Cadjehoun plongés dans le noir après 20h créent des zones de non-droit de facto. Les piétons, les femmes qui rentrent chez elles, les commerçants du marché — tous subissent les conséquences d'une infrastructure lumineuse défaillante.</p>
+          <div class="prob-tags">
+            <span class="ptag">Insécurité nocturne</span>
+            <span class="ptag">Accidents piétons</span>
+            <span class="ptag">Commerce impacté</span>
+          </div>
+        </div>
+        <canvas class="prob-scene" id="scene-light"></canvas>
+      </div>
+
+      <div class="prob-item" style="transition-delay:.2s">
+        <div class="prob-num">03</div>
+        <div>
+          <div class="prob-tag">⚠ Risque sanitaire</div>
+          <div class="prob-icon">🗑️</div>
+          <h3 class="prob-title">Accumulation de Déchets Urbains</h3>
+          <p class="prob-desc">À Dantokpa, à Agla ou à Cadjehoun, les points d'accumulation de déchets se forment là où l'État est absent. Ils génèrent des maladies vectorielles comme le paludisme, contaminent les nappes phréatiques, et dégradent la qualité de vie des habitants. Sans système de signalement à la mairie, ces dépôts sauvages grossissent jusqu'à devenir ingérables.</p>
+          <div class="prob-tags">
+            <span class="ptag">Paludisme & maladies</span>
+            <span class="ptag">Pollution des sols</span>
+            <span class="ptag">Cadre de vie dégradé</span>
+          </div>
+        </div>
+        <canvas class="prob-scene" id="scene-waste"></canvas>
+      </div>
+
+      <div class="prob-item" style="transition-delay:.3s">
+        <div class="prob-num">04</div>
+        <div>
+          <div class="prob-tag">⚠ Urgence climatique</div>
+          <div class="prob-icon">🌊</div>
+          <h3 class="prob-title">Inondations & Quartiers Submergés</h3>
+          <p class="prob-desc">Chaque saison des pluies, des quartiers entiers de Cotonou, Abomey-Calavi et Sèmè-Podji sont submergés en quelques heures. La cause : des caniveaux obstrués, jamais signalés. Les inondations détruisent des biens, paralysent les activités économiques au marché Dantokpa et sur l'axe Godomey–Calavi. Un signalement précoce permettrait aux équipes d'intervenir avant la catastrophe.</p>
+          <div class="prob-tags">
+            <span class="ptag">Pertes matérielles</span>
+            <span class="ptag">Risques épidémiques</span>
+            <span class="ptag">Paralysie économique</span>
+          </div>
+        </div>
+        <canvas class="prob-scene" id="scene-flood"></canvas>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ══ SOLUTION ══ -->
+<section id="solution">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">03 — La solution</div>
+      <div class="solution-intro-text">LA VOIX DES<br><span class="accent">CITOYENS.</span><br>L'ACTION DES<br><span style="-webkit-text-stroke:1.5px var(--text);color:transparent">MAIRIES.</span></div>
+      <p class="section-body">CityReport est une application mobile qui crée un <strong>canal direct</strong> entre le citoyen béninois qui voit un problème et l'agent municipal qui peut le résoudre. <strong>Trois gestes. Une transformation urbaine.</strong></p>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="ph-status">● CityReport · Cotonou · Signalement actif</div>
+          <div class="ph-map-zone"><div class="ph-pin"></div></div>
+          <div class="ph-info"><span class="ic">📸</span><span>Photo ajoutée · Géoloc activée</span></div>
+          <div class="ph-send">ENVOYER À LA MAIRIE →</div>
+        </div>
+      </div>
+    </div>
+    <div class="sol-cards reveal">
+      <div class="sol-card">
+        <div class="sol-num">ÉTAPE 01</div>
+        <div class="sol-icon">📸</div>
+        <h3 class="sol-title">Photo Instantanée</h3>
+        <p class="sol-desc">Le citoyen béninois prend une photo du problème depuis l'app. Pas de formulaire, pas de compte à créer — juste un clic. L'image est automatiquement horodatée et géolocalisée dans la commune concernée.</p>
+      </div>
+      <div class="sol-card" style="transition-delay:.1s">
+        <div class="sol-num">ÉTAPE 02</div>
+        <div class="sol-icon">📍</div>
+        <h3 class="sol-title">Géolocalisation GPS</h3>
+        <p class="sol-desc">Le GPS intègre automatiquement les coordonnées précises dans Cotonou, Abomey-Calavi ou Porto-Novo. L'app catégorise le type d'incident et l'envoie à la municipalité compétente sans action supplémentaire.</p>
+      </div>
+      <div class="sol-card" style="transition-delay:.2s">
+        <div class="sol-num">ÉTAPE 03</div>
+        <div class="sol-icon">🏛️</div>
+        <h3 class="sol-title">Alerte Mairie + Suivi</h3>
+        <p class="sol-desc">La mairie de Cotonou reçoit l'alerte en temps réel sur son dashboard. Le citoyen reçoit une notification à chaque changement de statut — jusqu'à la résolution confirmée par les agents municipaux.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ══ DASHBOARD ══ -->
+<section id="dashboard">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-tag">04 — Dashboard municipalité</div>
+      <h2 class="section-h">La mairie voit.<br>La mairie <span class="accent">agit.</span></h2>
+      <p class="section-body">Un espace dédié aux agents des mairies béninoises pour <strong>visualiser, prioriser et dispatcher</strong> les incidents en temps réel — sur une carte vivante de leur territoire, de Cotonou à Porto-Novo.</p>
+    </div>
+    <div class="dash-mockup reveal">
+      <div class="dash-bar">
+        <div class="db" style="background:#FF5F57"></div>
+        <div class="db" style="background:#FFBD2E"></div>
+        <div class="db" style="background:#28C940"></div>
+        <span class="dash-name">CityReport · Dashboard Mairie de Cotonou — 1er Arrondissement</span>
+      </div>
+      <div class="dash-content">
+        <div>
+          <div class="mini-kpis">
+            <div class="kpi"><div class="kpi-val" id="kpi1">0</div><div class="kpi-lbl">Incidents ouverts</div></div>
+            <div class="kpi"><div class="kpi-val" id="kpi2">0</div><div class="kpi-lbl">Résolus ce mois</div></div>
+            <div class="kpi"><div class="kpi-val" id="kpi3">0</div><div class="kpi-lbl">Temps moy. (h)</div></div>
+          </div>
+          <div class="map-mock" id="mapMock"></div>
+        </div>
+        <div class="feed">
+          <div class="fi"><div class="fi-ic r">🛣️</div><div><div class="fi-title">Route dégradée — Haie Vive, Cotonou</div><div class="fi-meta">il y a 4 min · Priorité haute</div><span class="fi-badge open">Ouvert</span></div></div>
+          <div class="fi"><div class="fi-ic o">💡</div><div><div class="fi-title">Lampadaire HS — Jonquet, Cotonou</div><div class="fi-meta">il y a 22 min · Assigné Équipe 3</div><span class="fi-badge prog">En cours</span></div></div>
+          <div class="fi"><div class="fi-ic g">🌊</div><div><div class="fi-title">Caniveau obstrué — Fidjrossè, Cotonou</div><div class="fi-meta">il y a 3h · Terminé</div><span class="fi-badge done">Résolu ✓</span></div></div>
+          <div class="fi"><div class="fi-ic r">🗑️</div><div><div class="fi-title">Déchets — Godomey, Abomey-Calavi</div><div class="fi-meta">il y a 8 min · Priorité haute</div><span class="fi-badge open">Ouvert</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ══ IMPACT & VISION ══ -->
+<section id="impact">
+  <div class="section-inner">
+    <div class="impact-split">
+      <div class="reveal-left">
+        <div class="section-tag">05 — Impact & vision</div>
+        <h2 class="section-h">Des villes béninoises qui<br><span class="accent">s'écoutent.</span></h2>
+        <p class="section-body" style="margin-bottom:2rem">CityReport n'est pas qu'une app. C'est une nouvelle relation entre les Béninois et leurs villes. Chaque signalement à Cotonou, Calavi ou Porto-Novo est une conversation. Chaque résolution est une promesse tenue.</p>
+        <div class="features-list">
+          <div class="feat"><span class="feat-ic">📱</span><div class="feat-text"><strong>Application mobile native</strong>iOS & Android, interface intuitive en français et langues locales du Bénin</div></div>
+          <div class="feat"><span class="feat-ic">🗺️</span><div class="feat-text"><strong>Géolocalisation précise</strong>Coordonnées GPS, adresse automatique, carte en temps réel de Cotonou à Parakou</div></div>
+          <div class="feat"><span class="feat-ic">🔔</span><div class="feat-text"><strong>Notifications push</strong>Suivi de résolution à chaque étape pour le citoyen béninois</div></div>
+          <div class="feat"><span class="feat-ic">📊</span><div class="feat-text"><strong>Statistiques urbaines</strong>Tableau de bord analytique pour les décideurs des mairies béninoises</div></div>
+          <div class="feat"><span class="feat-ic">🤖</span><div class="feat-text"><strong>Prioritisation automatique</strong>IA pour catégoriser et prioriser les incidents entrants au Bénin</div></div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:1.5rem;padding:2.5rem">
+          <div class="section-tag" style="margin-bottom:1.5rem">Chiffres cibles — An 1 au Bénin</div>
+          <div style="display:flex;flex-direction:column;gap:1.5rem">
+            <div>
+              <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:3rem;color:var(--lime);line-height:1">50K+</div>
+              <div style="font-size:.85rem;color:var(--muted);margin-top:.25rem">Citoyens actifs à Cotonou et Abomey-Calavi</div>
+            </div>
+            <div style="height:1px;background:var(--border)"></div>
+            <div>
+              <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:3rem;color:var(--lime);line-height:1">3</div>
+              <div style="font-size:.85rem;color:var(--muted);margin-top:.25rem">Mairies partenaires au lancement : Cotonou, Abomey-Calavi, Porto-Novo</div>
+            </div>
+            <div style="height:1px;background:var(--border)"></div>
+            <div>
+              <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:3rem;color:var(--lime);line-height:1">-60%</div>
+              <div style="font-size:.85rem;color:var(--muted);margin-top:.25rem">Réduction du délai de traitement des incidents dans les communes béninoises</div>
+            </div>
+            <div style="height:1px;background:var(--border)"></div>
+            <div>
+              <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:3rem;color:var(--text);line-height:1">77</div>
+              <div style="font-size:.85rem;color:var(--muted);margin-top:.25rem">Communes du Bénin visées d'ici 2028</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ══ ROADMAP ══ -->
+<section id="roadmap" style="background:#0A0A0E">
+  <div class="section-inner">
+    <div class="section-tag reveal">06 — Roadmap</div>
+    <h2 class="section-h reveal">De l'idée à l'<span class="accent">impact</span></h2>
+    <div class="timeline">
+
+      <div class="tl-item active reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-phase">Phase 0 — Ideathon 2026</div>
+        <div class="tl-title">Prototype & Validation à Cotonou</div>
+        <div class="tl-desc">Conception du concept, développement du prototype fonctionnel, présentation à l'Ideathon Epitech. Validation du modèle avec les parties prenantes locales à Cotonou et rencontres avec les services techniques de la mairie.</div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-phase">Phase 1 — Q3 2026</div>
+        <div class="tl-title">MVP & Pilote Cotonou</div>
+        <div class="tl-desc">Lancement de la version beta sur un arrondissement pilote de Cotonou (ex. : Haie Vive / Akpakpa). Intégration officielle avec la mairie de Cotonou. 500 premiers utilisateurs actifs. Itérations rapides basées sur les retours terrain des habitants.</div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-phase">Phase 2 — Q1 2027</div>
+        <div class="tl-title">Déploiement Grand Cotonou & Bénin Sud</div>
+        <div class="tl-desc">Extension à Abomey-Calavi, Porto-Novo et Sèmè-Podji. Partenariats officiels avec le Ministère du Cadre de Vie du Bénin. Dashboard analytics pour les décideurs municipaux. Module IA de priorisation automatique adapté au contexte béninois.</div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-dot"></div>
+        <div class="tl-phase">Phase 3 — 2028</div>
+        <div class="tl-title">Couverture Nationale — 77 Communes</div>
+        <div class="tl-desc">Déploiement dans toutes les communes du Bénin : de Parakou à Bohicon, de Natitingou à Lokossa. Modèle SaaS pour toutes les municipalités. API publique pour intégrations avec les systèmes de l'État béninois.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ══ CONCLUSION ══ -->
+<section id="conclusion">
+  <div class="conclusion-center">
+    <div class="section-tag reveal" style="justify-content:center">07 — Conclusion</div>
+    <div class="big-quote reveal">
+      CHAQUE SIGNALEMENT<br>EST UNE <span class="quote-accent">PROMESSE</span><br>TENUE.
+    </div>
+    <p class="conclusion-body reveal">
+      CityReport transforme la frustration silencieuse des Béninois en actions concrètes des municipalités. Nous ne résolvons pas seulement des nids-de-poule sur la route de l'Aéroport — nous reconstruisons la confiance entre les habitants et leurs institutions au Bénin. <br><br>
+      Dans un pays où <strong>Cotonou, Abomey-Calavi et Porto-Novo</strong> concentrent une croissance urbaine rapide et où les infrastructures peinent à suivre, des outils comme CityReport ne sont pas optionnels. Ils sont essentiels pour le développement du Bénin.
+    </p>
+    <div style="display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin-bottom:3rem" class="reveal">
+      <span style="font-size:.85rem;padding:.6rem 1.4rem;border-radius:2rem;border:1px solid var(--border);color:var(--muted)">Application mobile</span>
+      <span style="font-size:.85rem;padding:.6rem 1.4rem;border-radius:2rem;border:1px solid var(--border);color:var(--muted)">Géolocalisation précise</span>
+      <span style="font-size:.85rem;padding:.6rem 1.4rem;border-radius:2rem;border:1px solid rgba(200,255,0,.3);color:var(--lime);background:rgba(200,255,0,.05)">Dashboard temps réel</span>
+      <span style="font-size:.85rem;padding:.6rem 1.4rem;border-radius:2rem;border:1px solid var(--border);color:var(--muted)">Notifications push</span>
+      <span style="font-size:.85rem;padding:.6rem 1.4rem;border-radius:2rem;border:1px solid var(--border);color:var(--muted)">Carte des incidents</span>
+      <span style="font-size:.85rem;padding:.6rem 1.4rem;border-radius:2rem;border:1px solid rgba(200,255,0,.3);color:var(--lime);background:rgba(200,255,0,.05)">Prioritisation IA</span>
+    </div>
+    <div class="epitech-pill reveal">
+      <div class="live-dot"></div>
+      Conçu pour l'Ideathon Epitech 2026 · Équipe CityReport · Cotonou, Bénin
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-logo">◈ CityReport</div>
+  <div class="footer-copy">Ideathon Epitech 2026 — Cotonou, République du Bénin 🇧🇯</div>
+</footer>
+
+<script>
+/* ─── PROGRESS BAR ─── */
+window.addEventListener('scroll',()=>{
+  const prog=document.getElementById('progress');
+  const pct=(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;
+  prog.style.width=pct+'%';
+});
+
+/* ─── TOC ACTIVE ─── */
+const sections=['hero','sommaire','introduction','problemes','solution','dashboard','impact','roadmap','conclusion'];
+const tocDots=document.querySelectorAll('.toc-dot');
+function updateToc(){
+  let active='hero';
+  sections.forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<window.innerHeight/2)active=id});
+  tocDots.forEach(d=>{d.classList.toggle('active',d.dataset.section===active)});
+}
+tocDots.forEach(d=>{d.addEventListener('click',()=>{document.getElementById(d.dataset.section)?.scrollIntoView({behavior:'smooth'})})});
+window.addEventListener('scroll',updateToc);updateToc();
+
+/* ─── REVEAL ON SCROLL ─── */
+const io=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('visible')})},{threshold:.12});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.prob-item').forEach(el=>io.observe(el));
+
+/* ─── STATS COUNTER ─── */
+function countTo(el,target,suffix,decimals=0,duration=1800){
+  if(!el)return;
+  const start=performance.now();
+  function tick(now){
+    const p=Math.min((now-start)/duration,1);
+    const ease=1-Math.pow(1-p,3);
+    const v=ease*target;
+    el.textContent=(decimals?v.toFixed(decimals):Math.floor(v))+suffix;
+    if(p<1)requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+const statsIO=new IntersectionObserver(e=>{
+  e.forEach(en=>{
+    if(!en.isIntersecting)return;
+    const id=en.target.id;
+    if(id==='stat1')countTo(en.target,2.3,'K',1);
+    if(id==='stat2')countTo(en.target,72,'h');
+    if(id==='stat3')countTo(en.target,89,'%');
+    if(id==='kpi1')countTo(en.target,47,'');
+    if(id==='kpi2')countTo(en.target,138,'');
+    if(id==='kpi3')countTo(en.target,6,'');
+    statsIO.unobserve(en.target);
+  });
+},{threshold:.5});
+['stat1','stat2','stat3','kpi1','kpi2','kpi3'].forEach(id=>{const el=document.getElementById(id);if(el)statsIO.observe(el)});
+
+/* ─── MAP DOTS ─── */
+const mm=document.getElementById('mapMock');
+if(mm){[{l:'38%',t:'45%',c:'r'},{l:'61%',t:'30%',c:'r'},{l:'25%',t:'60%',c:'o'},{l:'72%',t:'58%',c:'g'},{l:'50%',t:'38%',c:'o'},{l:'15%',t:'35%',c:'r'},{l:'80%',t:'70%',c:'g'},{l:'44%',t:'72%',c:'r'}].forEach(d=>{const el=document.createElement('div');el.className='md '+d.c;el.style.left=d.l;el.style.top=d.t;mm.appendChild(el)})}
+
+/* ─── SCENE ROAD ─── */
+(function(){
+  const c=document.getElementById('scene-road');if(!c)return;
+  const ctx=c.getContext('2d');let t=0;
+  function resize(){c.width=c.offsetWidth;c.height=c.offsetHeight}resize();
+  window.addEventListener('resize',resize);
+  function frame(ts){
+    t=ts/1000;const W=c.width,H=c.height;
+    ctx.clearRect(0,0,W,H);
+    const sky=ctx.createLinearGradient(0,0,0,H*.5);
+    sky.addColorStop(0,'#0a1a3a');sky.addColorStop(.5,'#1a3a6a');sky.addColorStop(1,'#6a9acc');
+    ctx.fillStyle=sky;ctx.fillRect(0,0,W,H*.5);
+    ctx.fillStyle='rgba(180,210,255,.1)';
+    [[W*.1,H*.06,80,14],[W*.45,H*.03,110,16],[W*.72,H*.09,70,12]].forEach(([cx,cy,rw,rh])=>{ctx.beginPath();ctx.ellipse(cx,cy,rw,rh,0,0,Math.PI*2);ctx.fill()});
+    const hg=ctx.createLinearGradient(0,H*.38,0,H*.5);hg.addColorStop(0,'rgba(255,160,60,0)');hg.addColorStop(1,'rgba(255,140,40,.2)');ctx.fillStyle=hg;ctx.fillRect(0,H*.38,W,H*.12);
+    ctx.fillStyle='#1a1510';ctx.fillRect(0,H*.48,W,H*.03);
+    ctx.fillStyle='#1a1808';ctx.beginPath();ctx.moveTo(0,H*.48);ctx.lineTo(W*.5,H*.48);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#1a1808';ctx.beginPath();ctx.moveTo(W,H*.48);ctx.lineTo(W*.5,H*.48);ctx.lineTo(W,H);ctx.closePath();ctx.fill();
+    const rg=ctx.createLinearGradient(0,H*.48,0,H);rg.addColorStop(0,'#2a2820');rg.addColorStop(1,'#1e1c18');
+    ctx.fillStyle=rg;ctx.beginPath();ctx.moveTo(W*.5-2,H*.48);ctx.lineTo(W*.5+2,H*.48);ctx.lineTo(W*.92,H);ctx.lineTo(W*.08,H);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.28)';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(W*.5-2,H*.48);ctx.lineTo(W*.08,H);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(W*.5+2,H*.48);ctx.lineTo(W*.92,H);ctx.stroke();
+    const steps=14;
+    for(let i=0;i<steps;i++){const p0=i/steps,p1=(i+.45)/steps;const cx0=W*.5,cy0=H*.48+(H-H*.48)*p0,cx1=W*.5,cy1=H*.48+(H-H*.48)*p1;const al=.2+p0*.4;ctx.strokeStyle=`rgba(255,210,60,${al})`;ctx.lineWidth=.5+p0*3;ctx.beginPath();ctx.moveTo(cx0,cy0);ctx.lineTo(cx1,cy1);ctx.stroke()}
+    const cracks=[{ax:W*.28,ay:H*.75,bx:W*.38,by:H*.65,cx2:W*.34,cy2:H*.58},{ax:W*.44,ay:H*.88,bx:W*.5,by:H*.76,cx2:W*.48,cy2:H*.68},{ax:W*.62,ay:H*.82,bx:W*.7,by:H*.74,cx2:W*.68,cy2:H*.68}];
+    cracks.forEach(({ax,ay,bx,by,cx2,cy2},i)=>{
+      ctx.strokeStyle=`rgba(255,${100+i*20},40,.7)`;ctx.lineWidth=2+i*.3;
+      ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.lineTo(cx2,cy2);ctx.stroke();
+      const halo=ctx.createRadialGradient(bx,by,0,bx,by,40);halo.addColorStop(0,'rgba(255,80,20,.18)');halo.addColorStop(1,'transparent');
+      ctx.fillStyle=halo;ctx.fillRect(bx-40,by-40,80,80);
+    });
+    ctx.strokeStyle='rgba(255,100,30,.55)';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(W*.1,H*.93);ctx.quadraticCurveTo(W*.35,H*.89,W*.55,H*.91);ctx.lineTo(W*.7,H*.88);ctx.stroke();
+    [[W*.1,H*.58],[W*.9,H*.58]].forEach(([lx,ly])=>{
+      const arm=lx<W/2?18:-18;ctx.strokeStyle='#3a3830';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(lx,ly+80);ctx.lineTo(lx,ly);ctx.lineTo(lx+arm,ly-8);ctx.stroke();
+      const lg=ctx.createRadialGradient(lx+arm,ly-8,0,lx+arm,ly-8,50);lg.addColorStop(0,'rgba(255,220,120,.15)');lg.addColorStop(1,'transparent');ctx.fillStyle=lg;ctx.fillRect(0,0,W,H*.7);
+      ctx.beginPath();ctx.arc(lx+arm,ly-8,5,0,Math.PI*2);ctx.fillStyle='rgba(255,230,140,.9)';ctx.fill();
+    });
+    ctx.fillStyle='rgba(255,120,50,.9)';ctx.font=`bold ${Math.max(10,H*.055)}px 'Space Grotesk',sans-serif`;ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillText('CHAUSSÉE FISSURÉE — DANGER IMMÉDIAT',W/2,H-6);
+    requestAnimationFrame(frame);
+  }requestAnimationFrame(frame);
+})();
+
+/* ─── SCENE LIGHT ─── */
+(function(){
+  const c=document.getElementById('scene-light');if(!c)return;
+  const ctx=c.getContext('2d');let t=0;
+  function resize(){c.width=c.offsetWidth;c.height=c.offsetHeight}resize();
+  window.addEventListener('resize',resize);
+  function frame(ts){
+    t=ts/1000;const W=c.width,H=c.height;ctx.clearRect(0,0,W,H);
+    const sky=ctx.createLinearGradient(0,0,0,H*.6);sky.addColorStop(0,'#0d1628');sky.addColorStop(1,'#0a1020');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H*.6);
+    ctx.fillStyle='rgba(255,255,255,.55)';[[W*.1,H*.08],[W*.28,H*.04],[W*.62,H*.12],[W*.82,H*.06],[W*.47,H*.02],[W*.91,H*.15]].forEach(([sx,sy])=>{ctx.beginPath();ctx.arc(sx,sy,1,0,Math.PI*2);ctx.fill()});
+    ctx.beginPath();ctx.arc(W*.87,H*.1,11,0,Math.PI*2);ctx.fillStyle='rgba(255,245,200,.85)';ctx.fill();
+    ctx.fillStyle='#1e1c18';ctx.fillRect(0,H*.6,W,H*.4);
+    ctx.fillStyle='#2e2c28';ctx.beginPath();ctx.moveTo(0,H*.7);ctx.lineTo(W*.55,H*.7);ctx.quadraticCurveTo(W*.85,H*.7,W,H*.85);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=2;ctx.setLineDash([18,13]);ctx.beginPath();ctx.moveTo(0,H*.83);ctx.lineTo(W*.5,H*.83);ctx.quadraticCurveTo(W*.8,H*.83,W,H*.93);ctx.stroke();ctx.setLineDash([]);
+    const poles=[{x:W*.05,baseY:H*.95,h:H*.42,lit:true},{x:W*.22,baseY:H*.92,h:H*.37,lit:true},{x:W*.4,baseY:H*.89,h:H*.32,lit:false},{x:W*.58,baseY:H*.86,h:H*.27,lit:true},{x:W*.77,baseY:H*.83,h:H*.22,lit:false}];
+    poles.forEach((p,i)=>{
+      const armX=p.x+14*(1-i*.12),armY=p.baseY-p.h,sw=3-i*.35;
+      ctx.strokeStyle='#4a4840';ctx.lineWidth=sw;ctx.beginPath();ctx.moveTo(p.x,p.baseY);ctx.lineTo(p.x,p.baseY-p.h);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(p.x,p.baseY-p.h);ctx.lineTo(armX+12,armY-6);ctx.stroke();
+      ctx.fillStyle='#3a3830';ctx.beginPath();ctx.ellipse(armX+12,armY-8,7*(1-i*.08),3*(1-i*.06),0,0,Math.PI*2);ctx.fill();
+      if(p.lit){
+        const lg=ctx.createRadialGradient(armX+12,armY-8,0,armX+12,armY-8,60*(1-i*.12));lg.addColorStop(0,'rgba(255,200,80,.28)');lg.addColorStop(1,'transparent');ctx.fillStyle=lg;ctx.fillRect(0,0,W,H);
+        ctx.beginPath();ctx.arc(armX+12,armY-8,4*(1-i*.08),0,Math.PI*2);ctx.fillStyle='rgba(255,230,120,.95)';ctx.fill();
+        const cone=ctx.createLinearGradient(armX+12,armY,armX+12,p.baseY);cone.addColorStop(0,'rgba(255,200,80,.13)');cone.addColorStop(1,'transparent');ctx.fillStyle=cone;const cw=24*(1-i*.1);ctx.beginPath();ctx.moveTo(armX+12-cw*.3,armY);ctx.lineTo(armX+12-cw,p.baseY);ctx.lineTo(armX+12+cw,p.baseY);ctx.lineTo(armX+12+cw*.3,armY);ctx.closePath();ctx.fill();
+      }else{
+        const fl=Math.sin(t*7+i*2)>.2;ctx.beginPath();ctx.arc(armX+12,armY-8,4*(1-i*.08),0,Math.PI*2);ctx.fillStyle=fl?'rgba(255,59,48,.9)':'rgba(255,59,48,.15)';ctx.fill();
+        if(fl){const rg=ctx.createRadialGradient(armX+12,armY-8,0,armX+12,armY-8,20);rg.addColorStop(0,'rgba(255,59,48,.22)');rg.addColorStop(1,'transparent');ctx.fillStyle=rg;ctx.fillRect(0,0,W,H)}
+        ctx.fillStyle='rgba(0,0,0,.38)';ctx.beginPath();ctx.ellipse(armX+12,p.baseY-p.h*.5,45*(1-i*.12),p.h*.5,0,0,Math.PI*2);ctx.fill();
+      }
+    });
+    const px=W*.44,py=H*.82;ctx.fillStyle='rgba(255,255,255,.15)';ctx.beginPath();ctx.arc(px,py-18,6,0,Math.PI*2);ctx.fill();ctx.fillRect(px-4,py-12,8,18);ctx.fillRect(px-7,py+4,6,12);ctx.fillRect(px+1,py+4,6,12);
+    ctx.fillStyle='rgba(255,150,50,.9)';ctx.font=`bold ${Math.max(10,H*.055)}px 'Space Grotesk',sans-serif`;ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillText('LAMPADAIRES EN PANNE — ZONE SOMBRE',W/2,H-6);
+    requestAnimationFrame(frame);
+  }requestAnimationFrame(frame);
+})();
+
+/* ─── SCENE WASTE ─── */
+(function(){
+  const c=document.getElementById('scene-waste');if(!c)return;
+  const ctx=c.getContext('2d');let t=0;
+  function resize(){c.width=c.offsetWidth;c.height=c.offsetHeight}resize();
+  window.addEventListener('resize',resize);
+  function drawHouse(x,y,w,h,roof,wall){
+    ctx.fillStyle=wall;ctx.fillRect(x,y,w,h);ctx.strokeStyle='rgba(0,0,0,.25)';ctx.lineWidth=.5;ctx.strokeRect(x,y,w,h);
+    ctx.fillStyle=roof;ctx.beginPath();ctx.moveTo(x-3,y);ctx.lineTo(x+w/2,y-h*.3);ctx.lineTo(x+w+3,y);ctx.closePath();ctx.fill();
+    [[.08,.14,.28,.22],[.55,.14,.28,.22],[.18,.48,.6,.28]].forEach(([wx,wy,ww,wh])=>{ctx.fillStyle='rgba(255,220,100,.4)';ctx.fillRect(x+w*wx,y+h*wy,w*ww,h*wh)});
+  }
+  function frame(ts){
+    t=ts/1000;const W=c.width,H=c.height;ctx.clearRect(0,0,W,H);
+    const sky=ctx.createLinearGradient(0,0,0,H*.42);sky.addColorStop(0,'#2a5a9a');sky.addColorStop(1,'#7ab0e0');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H*.42);
+    const sunX=W*.78,sunY=H*.11;const sunG=ctx.createRadialGradient(sunX,sunY,0,sunX,sunY,55);sunG.addColorStop(0,'rgba(255,240,120,1)');sunG.addColorStop(1,'transparent');ctx.fillStyle=sunG;ctx.fillRect(sunX-55,sunY-55,110,110);
+    ctx.beginPath();ctx.arc(sunX,sunY,13,0,Math.PI*2);ctx.fillStyle='rgba(255,250,180,.95)';ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,.7)';[[W*.12,H*.08,50,16],[W*.38,H*.05,70,18]].forEach(([cx,cy,rw,rh])=>{ctx.beginPath();ctx.ellipse(cx,cy,rw,rh,0,0,Math.PI*2);ctx.fill()});
+    const ground=ctx.createLinearGradient(0,H*.42,0,H);ground.addColorStop(0,'#3a3428');ground.addColorStop(1,'#252018');ctx.fillStyle=ground;ctx.fillRect(0,H*.42,W,H*.58);
+    ctx.strokeStyle='rgba(0,0,0,.15)';ctx.lineWidth=.5;for(let i=0;i<9;i++){ctx.beginPath();ctx.moveTo(i*W/8,H*.42);ctx.lineTo(i*W/8,H);ctx.stroke()}
+    [{x:W*.0,y:H*.18,w:W*.18,h:H*.26,r:'#5a2808',wa:'#c89860'},{x:W*.19,y:H*.15,w:W*.14,h:H*.28,r:'#4a3010',wa:'#b87848'},{x:W*.34,y:H*.12,w:W*.2,h:H*.3,r:'#6a2a0a',wa:'#d4a870'},{x:W*.55,y:H*.16,w:W*.16,h:H*.26,r:'#4a2010',wa:'#c09060'},{x:W*.72,y:H*.13,w:W*.18,h:H*.29,r:'#5a3010',wa:'#c8a060'},{x:W*.91,y:H*.17,w:W*.12,h:H*.25,r:'#4a2808',wa:'#b88858'}].forEach(h=>drawHouse(h.x,h.y,h.w,h.h,h.r,h.wa));
+    ctx.fillStyle='#302820';ctx.fillRect(0,H*.41,W,H*.04);
+    ctx.fillStyle='#2a3510';ctx.beginPath();ctx.ellipse(W*.12,H*.65,15,8,0,0,Math.PI*2);ctx.fill();ctx.fillRect(W*.12-15,H*.58,30,14);
+    const pX=W*.48,pY=H*.74;
+    [{ox:-40,oy:4,rx:36,ry:12,c:'#2a1e08'},{ox:8,oy:0,rx:30,ry:10,c:'#1a2a08'},{ox:-18,oy:-12,rx:26,ry:9,c:'#2a1808'},{ox:20,oy:-10,rx:22,ry:8,c:'#0e1e08'},{ox:-6,oy:-22,rx:20,ry:7,c:'#2a2008'},{ox:16,oy:-20,rx:16,ry:6,c:'#1e2a10'},{ox:0,oy:-30,rx:12,ry:5,c:'#281808'}].forEach(({ox,oy,rx,ry,c})=>{ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(pX+ox,pY+oy,rx,ry,0,0,Math.PI*2);ctx.fill()});
+    [[W*.28,H*.71,'#1e2a08',-.15],[W*.33,H*.76,'#2a1e0a',.1],[W*.62,H*.7,'#0e1e0a',.2],[W*.67,H*.76,'#2a200a',-.1]].forEach(([sx,sy,sc,rot])=>{ctx.save();ctx.translate(sx,sy);ctx.rotate(rot);ctx.fillStyle=sc;ctx.beginPath();ctx.ellipse(0,0,13,9,0,0,Math.PI*2);ctx.fill();ctx.restore()});
+    for(let i=0;i<8;i++){const fx=pX+Math.sin(t*3.2+i*1.2)*38+Math.cos(t*2.1+i)*18;const fy=pY-28+Math.sin(t*4.1+i*.9)*16;ctx.fillStyle='rgba(0,0,0,.8)';ctx.beginPath();ctx.arc(fx,fy,1.4,0,Math.PI*2);ctx.fill()}
+    const stink=ctx.createRadialGradient(pX,pY-20,5,pX,pY-20,85);stink.addColorStop(0,'rgba(90,160,20,.2)');stink.addColorStop(1,'transparent');ctx.fillStyle=stink;ctx.fillRect(pX-85,pY-105,170,105);
+    for(let i=0;i<4;i++){const ox=pX-28+i*20,progress=((t*.6+i*.35)%1),oy=pY-20-progress*52,oa=Math.sin(progress*Math.PI)*.55;ctx.strokeStyle=`rgba(100,170,25,${oa})`;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(ox,oy);ctx.quadraticCurveTo(ox+9,oy-11,ox+2,oy-24);ctx.stroke()}
+    ctx.fillStyle='rgba(100,210,50,.9)';ctx.font=`bold ${Math.max(10,H*.055)}px 'Space Grotesk',sans-serif`;ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillText('ACCUMULATION DE DÉCHETS — RISQUE SANITAIRE',W/2,H-6);
+    requestAnimationFrame(frame);
+  }requestAnimationFrame(frame);
+})();
+
+/* ─── SCENE FLOOD ─── */
+(function(){
+  const c=document.getElementById('scene-flood');if(!c)return;
+  const ctx=c.getContext('2d');let t=0;
+  function resize(){c.width=c.offsetWidth;c.height=c.offsetHeight}resize();
+  window.addEventListener('resize',resize);
+  const drops=[];for(let i=0;i<120;i++)drops.push({x:Math.random(),y:Math.random(),s:.3+Math.random()*.7,sp:.004+Math.random()*.006});
+  function drawHouse(x,y,w,h,wL,roof,wall,wins){
+    ctx.fillStyle=wall;ctx.fillRect(x,y,w,h);ctx.strokeStyle='rgba(0,0,0,.3)';ctx.lineWidth=.5;ctx.strokeRect(x,y,w,h);
+    ctx.fillStyle=roof;ctx.beginPath();ctx.moveTo(x-3,y);ctx.lineTo(x+w/2,y-h*.35);ctx.lineTo(x+w+3,y);ctx.closePath();ctx.fill();
+    wins.forEach(([wx,wy,ww,wh])=>{const winY=y+wy;ctx.fillStyle=winY+wh>wL?'rgba(20,50,100,.4)':'rgba(255,230,120,.7)';ctx.fillRect(x+wx,winY,ww,wh)});
+    const dX=x+w*.35,dY=y+h*.65,dW=w*.25,dH=h*.35;ctx.fillStyle=dY+dH>wL?'rgba(20,40,80,.5)':'rgba(80,50,30,.8)';ctx.fillRect(dX,dY,dW,dH);
+  }
+  function frame(ts){
+    t=ts/1000;const W=c.width,H=c.height;ctx.clearRect(0,0,W,H);
+    const sky=ctx.createLinearGradient(0,0,0,H*.5);sky.addColorStop(0,'#1a2535');sky.addColorStop(1,'#1e3045');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H*.5);
+    [[W*.15,H*.08,70,25],[W*.45,H*.05,90,30],[W*.75,H*.1,65,22],[W*.3,H*.15,55,18]].forEach(([cx,cy,cr,ch])=>{ctx.fillStyle='rgba(40,55,75,.8)';ctx.beginPath();ctx.ellipse(cx,cy,cr,ch,0,0,Math.PI*2);ctx.fill()});
+    if(Math.sin(t*3.7)>.88){ctx.fillStyle='rgba(180,220,255,.05)';ctx.fillRect(0,0,W,H*.5)}
+    const wY=H*.58+Math.sin(t*.6)*3;
+    const wg=ctx.createLinearGradient(0,wY,0,H);wg.addColorStop(0,'rgba(20,70,160,.85)');wg.addColorStop(1,'rgba(8,30,80,.95)');ctx.fillStyle=wg;ctx.fillRect(0,wY,W,H-wY);
+    const houses=[{x:W*.04,y:H*.28,w:W*.18,h:H*.36,r:'#3a2010',wa:'#c8a878',wi:[[3,H*.06,W*.06,H*.08],[W*.1,H*.06,W*.06,H*.08],[3,H*.18,W*.14,H*.1]]},{x:W*.26,y:H*.32,w:W*.14,h:H*.3,r:'#2a1808',wa:'#b89060',wi:[[3,H*.05,W*.05,H*.07],[W*.07,H*.05,W*.05,H*.07]]},{x:W*.44,y:H*.24,w:W*.2,h:H*.38,r:'#4a2808',wa:'#d4a870',wi:[[4,H*.06,W*.07,H*.09],[W*.11,H*.06,W*.07,H*.09],[4,H*.2,W*.16,H*.1]]},{x:W*.68,y:H*.30,w:W*.15,h:H*.32,r:'#382010',wa:'#c09060',wi:[[3,H*.05,W*.05,H*.07],[W*.08,H*.05,W*.05,H*.07]]},{x:W*.87,y:H*.34,w:W*.13,h:H*.28,r:'#2a1808',wa:'#b88858',wi:[[2,H*.05,W*.04,H*.07]]}];
+    houses.forEach(h=>drawHouse(h.x,h.y,h.w,h.h,wY,h.r,h.wa,h.wi));
+    ctx.fillStyle='rgba(15,60,140,.5)';ctx.fillRect(0,wY,W,H-wY);
+    for(let i=0;i<4;i++){const wy=wY+i*11;ctx.strokeStyle=`rgba(80,140,255,${.14-i*.03})`;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,wy);for(let x=0;x<=W;x+=4){ctx.lineTo(x,wy+Math.sin(x*.03+t*2+i*.8)*2.5)}ctx.stroke()}
+    [[W*.3,wY+8,20,5],[W*.6,wY+12,14,6],[W*.75,wY+6,17,4]].forEach(([ox,oy,rw,rh])=>{const drift=Math.sin(t*.8+(ox/W)*3)*14;ctx.fillStyle='rgba(139,90,43,.65)';ctx.beginPath();ctx.ellipse(ox+drift,oy,rw,rh,0,0,Math.PI*2);ctx.fill()});
+    drops.forEach(d=>{d.y+=d.sp;if(d.y>1)d.y=0;const dx=d.x*W+(d.y-.5)*30,dy=d.y*H,rl=11*d.s;ctx.strokeStyle=`rgba(150,200,255,${.5*d.s})`;ctx.lineWidth=.8*d.s;ctx.beginPath();ctx.moveTo(dx,dy);ctx.lineTo(dx-rl*.15,dy+rl);ctx.stroke();if(dy>wY&&dy<wY+18){ctx.strokeStyle=`rgba(100,180,255,${.28*d.s})`;ctx.lineWidth=.6;ctx.beginPath();ctx.arc(dx,wY,2.5*d.s,Math.PI,Math.PI*2);ctx.stroke()}});
+    const aX=W*.5,aY=H*.2,pulse=Math.abs(Math.sin(t*2));ctx.fillStyle=`rgba(255,59,48,${.13+pulse*.1})`;ctx.beginPath();ctx.arc(aX,aY,18,0,Math.PI*2);ctx.fill();ctx.fillStyle='rgba(255,59,48,.9)';ctx.font=`bold ${H*.11}px sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('⚠',aX,aY);
+    ctx.fillStyle='rgba(100,180,255,.92)';ctx.font=`bold ${Math.max(10,H*.055)}px 'Space Grotesk',sans-serif`;ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillText('QUARTIER SUBMERGÉ — MAISONS INONDÉES',W/2,H-6);
+    requestAnimationFrame(frame);
+  }requestAnimationFrame(frame);
+})();
+
+/* ─── CITY 3D CANVAS ─── */
+(function(){
+  const c=document.getElementById('city3dCanvas');if(!c)return;
+  const ctx=c.getContext('2d');let t=0;
+  function resize(){c.width=c.offsetWidth;c.height=c.offsetHeight}resize();
+  window.addEventListener('resize',resize);
+  const blds=[];
+  for(let i=0;i<45;i++)blds.push({x:Math.random()*500+20,y:180+Math.random()*100,w:18+Math.random()*32,h:25+Math.random()*130,broken:Math.random()>.6,lit:Math.random()>.3});
+  blds.sort((a,b)=>a.y-b.y);
+  function frame(ts){
+    t=ts/1000;const W=c.width,H=c.height;
+    ctx.clearRect(0,0,W,H);
+    const sky=ctx.createLinearGradient(0,0,0,H*.55);
+    sky.addColorStop(0,'#060610');sky.addColorStop(1,'#101828');
+    ctx.fillStyle=sky;ctx.fillRect(0,0,W,H*.55);
+    ctx.fillStyle='#0a0a0e';ctx.fillRect(0,H*.55,W,H*.45);
+    ctx.strokeStyle='rgba(200,255,0,.15)';ctx.lineWidth=1.5;ctx.setLineDash([10,8]);
+    ctx.beginPath();ctx.moveTo(40,H*.8);ctx.lineTo(W*.45,H*.75);ctx.stroke();ctx.setLineDash([]);
+    blds.forEach(b=>{
+      ctx.fillStyle='#121218';ctx.fillRect(b.x,b.y-b.h,b.w,b.h);
+      ctx.strokeStyle='#1c1c24';ctx.lineWidth=.5;ctx.strokeRect(b.x,b.y-b.h,b.w,b.h);
+      for(let wr=0;wr<5;wr++)for(let wc=0;wc<2;wc++){
+        const on=b.lit&&Math.sin(t*.4+b.x*.05+wr+wc)>-.2;
+        ctx.fillStyle=on?'rgba(200,255,0,.4)':'rgba(255,255,255,.03)';
+        ctx.fillRect(b.x+3+wc*8,b.y-b.h+8+wr*11,5,4);
+      }
+      if(b.broken){
+        const fl=Math.sin(t*7+b.x)>.2;
+        ctx.beginPath();ctx.arc(b.x+b.w/2,b.y-b.h-6,3,0,Math.PI*2);
+        ctx.fillStyle=fl?'rgba(255,59,48,.9)':'rgba(255,59,48,.12)';ctx.fill();
+      }
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+
+</div>
+
+<!-- ══ APP CITOYENS ══ -->
+<div id="sec-app" class="g-section">
+  <div id="app-wrap">
+    <div class="phone">
+  <div class="sb"><span class="sb-time">9:41</span><div class="notch"></div><span class="sb-r">▲▲▲</span></div>
+  <div id="root" class="screen"></div>
+</div>
+  </div>
+</div>
+
+<!-- ══ DASHBOARD MAIRIE ══ -->
+<div id="sec-dash" class="g-section">
+  <div id="dash-wrap">
+    <div id="toasts" class="toast-wrap"></div>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal">
+    <div class="modal-head">
+      <div class="modal-title" id="modal-title">Modal</div>
+      <button class="modal-close" id="modal-close">✕</button>
+    </div>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<div class="layout">
+  <div class="sidebar">
+    <div class="logo">
+      <div class="logo-t">◈ CityReport</div>
+      <div class="logo-s">Mairie de Cotonou</div>
+    </div>
+    <div class="nav" id="nav">
+      <div class="ni on" data-page="plaintes"><span class="ni-ico">📋</span>Plaintes<span class="ni-count" id="nav-plaintes-count">47</span></div>
+      <div class="ni" data-page="en_cours"><span class="ni-ico">👷</span>En cours<span class="ni-count" id="nav-encours-count">12</span></div>
+      <div class="ni" data-page="traite"><span class="ni-ico">✅</span>Résolus<span class="ni-count g" id="nav-traite-count">138</span></div>
+      <div class="ni" data-page="agents"><span class="ni-ico">👥</span>Agents</div>
+    </div>
+    <div class="sb-user">
+      <div class="sb-av">AM</div>
+      <div><div class="sb-nm">Amadou Mensah</div><div class="sb-rl">Admin · Cotonou</div></div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <div class="tb-title" id="page-title">Réception des plaintes</div>
+        <div class="tb-sub" id="page-sub">Lundi 15 mars 2026 · Cotonou</div>
+      </div>
+      <div class="live-pill"><div class="ldot"></div>LIVE</div>
+    </div>
+
+    <div class="summary" id="summary"></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="filters" id="filters"></div>
+    <div class="list-wrap" id="list"></div>
+  </div>
+</div>
+  </div>
+</div>
+
+<script>
+
+;(function() {
+  var tabs = {
+    'pres': document.getElementById('tab-pres'),
+    'app':  document.getElementById('tab-app'),
+    'dash': document.getElementById('tab-dash'),
+  };
+  var sections = {
+    'pres': document.getElementById('sec-pres'),
+    'app':  document.getElementById('sec-app'),
+    'dash': document.getElementById('sec-dash'),
+  };
+
+  function show(id) {
+    Object.keys(sections).forEach(function(k) {
+      sections[k].classList.toggle('vis', k === id);
+      tabs[k].classList.toggle('act', k === id);
+    });
+    window.scrollTo(0, 0);
+    // Init canvas scenes on first show
+    if (id === 'pres' && !window._presInit) { window._presInit = true; }
+  }
+
+  Object.keys(tabs).forEach(function(id) {
+    tabs[id].addEventListener('click', function() { show(id); });
+  });
+
+  show('pres');
+})();
+
+
+;(function() {
+  // ── PRES JS ──────────────────────────────────────────
+  /* ─── PROGRESS BAR ─── */
+window.addEventListener('scroll',()=>{
+  const prog=document.getElementById('progress');
+  const pct=(window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;
+  prog.style.width=pct+'%';
+});
+
+/* ─── TOC ACTIVE ─── */
+const sections=['hero','sommaire','introduction','problemes','solution','dashboard','impact','roadmap','conclusion'];
+const tocDots=document.querySelectorAll('.toc-dot');
+function updateToc(){
+  let active='hero';
+  sections.forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<window.innerHeight/2)active=id});
+  tocDots.forEach(d=>{d.classList.toggle('active',d.dataset.section===active)});
+}
+tocDots.forEach(d=>{d.addEventListener('click',()=>{document.getElementById(d.dataset.section)?.scrollIntoView({behavior:'smooth'})})});
+window.addEventListener('scroll',updateToc);updateToc();
+
+/* ─── REVEAL ON SCROLL ─── */
+const io=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('visible')})},{threshold:.12});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.prob-item').forEach(el=>io.observe(el));
+
+/* ─── STATS COUNTER ─── */
+function countTo(el,target,suffix,decimals=0,duration=1800){
+  if(!el)return;
+  const start=performance.now();
+  function tick(now){
+    const p=Math.min((now-start)/duration,1);
+    const ease=1-Math.pow(1-p,3);
+    const v=ease*target;
+    el.textContent=(decimals?v.toFixed(decimals):Math.floor(v))+suffix;
+    if(p<1)requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+const statsIO=new IntersectionObserver(e=>{
+  e.forEach(en=>{
+    if(!en.isIntersecting)return;
+    const id=en.target.id;
+    if(id==='stat1')countTo(en.target,2.3,'K',1);
+    if(id==='stat2')countTo(en.target,72,'h');
+    if(id==='stat3')countTo(en.target,89,'%');
+    if(id==='kpi1')countTo(en.target,47,'');
+    if(id==='kpi2')countTo(en.target,138,'');
+    if(id==='kpi3')countTo(en.target,6,'');
+    statsIO.unobserve(en.target);
+  });
+},{threshold:.5});
+['stat1','stat2','stat3','kpi1','kpi2','kpi3'].forEach(id=>{const el=document.getElementById(id);if(el)statsIO.observe(el)});
+
+/* ─── MAP DOTS ─── */
+const mm=document.getElementById('mapMock');
+if(mm){[{l:'38%',t:'45%',c:'r'},{l:'61%',t:'30%',c:'r'},{l:'25%',t:'60%',c:'o'},{l:'72%',t:'58%',c:'g'},{l:'50%',t:'38%',c:'o'},{l:'15%',t:'35%',c:'r'},{l:'80%',t:'70%',c:'g'},{l:'44%',t:'72%',c:'r'}].forEach(d=>{const el=document.createElement('div');el.className='md '+d.c;el.style.left=d.l;el.style.top=d.t;mm.appendChild(el)})}
+
+/* ─── SCENE ROAD ─── */
+(function(){
+  const c=document.getElementById('scene-road');if(!c)return;
+  const ctx=c.getContext('2d');let t=0;
+  function resize(){c.width=c.offsetWidth;c.height=c.offsetHeight}resize();
+  window.addEventListener('resize',resize);
+  function frame(ts){
+    t=ts/1000;const W=c.width,H=c.height;
+    ctx.clearRect(0,0,W,H);
+    const sky=ctx.createLinearGradient(0,0,0,H*.5);
+    sky.addColorStop(0,'#0a1a3a');sky.addColorStop(.5,'#1a3a6a');sky.addColorStop(1,'#6a9acc');
+    ctx.fillStyle=sky;ctx.fillRect(0,0,W,H*.5);
+    ctx.fillStyle='rgba(180,210,255,.1)';
+    [[W*.1,H*.06,80,14],[W*.45,H*.03,110,16],[W*.72,H*.09,70,12]].forEach(([cx,cy,rw,rh])=>{ctx.beginPath();ctx.ellipse(cx,cy,rw,rh,0,0,Math.PI*2);ctx.fill()});
+    const hg=ctx.createLinearGradient(0,H*.38,0,H*.5);hg.addColorStop(0,'rgba(255,160,60,0)');hg.addColorStop(1,'rgba(255,140,40,.2)');ctx.fillStyle=hg;ctx.fillRect(0,H*.38,W,H*.12);
+    ctx.fillStyle='#1a1510';ctx.fillRect(0,H*.48,W,H*.03);
+    ctx.fillStyle='#1a1808';ctx.beginPath();ctx.moveTo(0,H*.48);ctx.lineTo(W*.5,H*.48);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#1a1808';ctx.beginPath();ctx.moveTo(W,H*.48);ctx.lineTo(W*.5,H*.48);ctx.lineTo(W,H);ctx.closePath();ctx.fill();
+    const rg=ctx.createLinearGradient(0,H*.48,0,H);rg.addColorStop(0,'#2a2820');rg.addColorStop(1,'#1e1c18');
+    ctx.fillStyle=rg;ctx.beginPath();ctx.moveTo(W*.5-2,H*.48);ctx.lineTo(W*.5+2,H*.48);ctx.lineTo(W*.92,H);ctx.lineTo(W*.08,H);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.28)';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(W*.5-2,H*.48);ctx.lineTo(W*.08,H);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(W*.5+2,H*.48);ctx.lineTo(W*.92,H);ctx.stroke();
+    const steps=14;
+    for(let i=0;i<steps;i++){const p0=i/steps,p1=(i+.45)/steps;const cx0=W*.5,cy0=H*.48+(H-H*.48)*p0,cx1=W*.5,cy1=H*.48+(H-H*.48)*p1;const al=.2+p0*.4;ctx.strokeStyle=`rgba(255,210,60,${al})`;ctx.lineWidth=.5+p0*3;ctx.beginPath();ctx.moveTo(cx0,cy0);ctx.lineTo(cx1,cy1);ctx.stroke()}
+    const cracks=[{ax:W*.28,ay:H*.75,bx:W*.38,by:H*.65,cx2:W*.34,cy2:H*.58},{ax:W*.44,ay:H*.88,bx:W*.5,by:H*.76,cx2:W*.48,cy2:H*.68},{ax:W*.62,ay:H*.82,bx:W*.7,by:H*.74,cx2:W*.68,cy2:H*.68}];
+    cracks.forEach(({ax,ay,bx,by,cx2,cy2},i)=>{
+      ctx.strokeStyle=`rgba(255,${100+i*20},40,.7)`;ctx.lineWidth=2+i*.3;
+      ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.lineTo(cx2,cy2);ctx.stroke();
+      const halo=ctx.createRadialGradient(bx,by,0,bx,by,40);halo.addColorStop(0,'rgba(255,80,20,.18)');halo.addColorStop(1,'transparent');
+      ctx.fillStyle=halo;ctx.fillRect(bx-40,by-40,80,80);
+    });
+    ctx.strokeStyle='rgba(255,100,30,.55)';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(W*.1,H*.93);ctx.quadraticCurveTo(W*.35,H*.89,W*.55,H*.91);ctx.lineTo(W*.7,H*.88);ctx.stroke();
+    [[W*.1,H*.58],[W*.9,H*.58]].forEach(([lx,ly])=>{
+      const arm=lx<W/2?18:-18;ctx.strokeStyle='#3a3830';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(lx,ly+80);ctx.lineTo(lx,ly);ctx.lineTo(lx+arm,ly-8);ctx.stroke();
+      const lg=ctx.createRadialGradient(lx+arm,ly-8,0,lx+arm,ly-8,50);lg.addColorStop(0,'rgba(255,220,120,.15)');lg.addColorStop(1,'transparent');ctx.fillStyle=lg;ctx.fillRect(0,0,W,H*.7);
+      ctx.beginPath();ctx.arc(lx+arm,ly-8,5,0,Math.PI*2);ctx.fillStyle='rgba(255,230,140,.9)';ctx.fill();
+    });
+    ctx.fillStyle='rgba(255,120,50,.9)';ctx.font=`bold ${Math.max(10,H*.055)}px 'Space Grotesk',sans-serif`;ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillText('CHAUSSÉE FISSURÉE — DANGER IMMÉDIAT',W/2,H-6);
+    requestAnimationFrame(frame);
+  }requestAnimationFrame(frame);
+})();
+
+/* ─── SCENE LIGHT ─── */
+(function(){
+  const c=document.getElementById('scene-light');if(!c)return;
+  const ctx=c.getContext('2d');let t=0;
+  function resize(){c.width=c.offsetWidth;c.height=c.offsetHeight}resize();
+  window.addEventListener('resize',resize);
+  function frame(ts){
+    t=ts/1000;const W=c.width,H=c.height;ctx.clearRect(0,0,W,H);
+    const sky=ctx.createLinearGradient(0,0,0,H*.6);sky.addColorStop(0,'#0d1628');sky.addColorStop(1,'#0a1020');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H*.6);
+    ctx.fillStyle='rgba(255,255,255,.55)';[[W*.1,H*.08],[W*.28,H*.04],[W*.62,H*.12],[W*.82,H*.06],[W*.47,H*.02],[W*.91,H*.15]].forEach(([sx,sy])=>{ctx.beginPath();ctx.arc(sx,sy,1,0,Math.PI*2);ctx.fill()});
+    ctx.beginPath();ctx.arc(W*.87,H*.1,11,0,Math.PI*2);ctx.fillStyle='rgba(255,245,200,.85)';ctx.fill();
+    ctx.fillStyle='#1e1c18';ctx.fillRect(0,H*.6,W,H*.4);
+    ctx.fillStyle='#2e2c28';ctx.beginPath();ctx.moveTo(0,H*.7);ctx.lineTo(W*.55,H*.7);ctx.quadraticCurveTo(W*.85,H*.7,W,H*.85);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.18)';ctx.lineWidth=2;ctx.setLineDash([18,13]);ctx.beginPath();ctx.moveTo(0,H*.83);ctx.lineTo(W*.5,H*.83);ctx.quadraticCurveTo(W*.8,H*.83,W,H*.93);ctx.stroke();ctx.setLineDash([]);
+    const poles=[{x:W*.05,baseY:H*.95,h:H*.42,lit:true},{x:W*.22,baseY:H*.92,h:H*.37,lit:true},{x:W*.4,baseY:H*.89,h:H*.32,lit:false},{x:W*.58,baseY:H*.86,h:H*.27,lit:true},{x:W*.77,baseY:H*.83,h:H*.22,lit:false}];
+    poles.forEach((p,i)=>{
+      const armX=p.x+14*(1-i*.12),armY=p.baseY-p.h,sw=3-i*.35;
+      ctx.strokeStyle='#4a4840';ctx.lineWidth=sw;ctx.beginPath();ctx.moveTo(p.x,p.baseY);ctx.lineTo(p.x,p.baseY-p.h);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(p.x,p.baseY-p.h);ctx.lineTo(armX+12,armY-6);ctx.stroke();
+      ctx.fillStyle='#3a3830';ctx.beginPath();ctx.ellipse(armX+12,armY-8,7*(1-i*.08),3*(1-i*.06),0,0,Math.PI*2);ctx.fill();
+      if(p.lit){
+        const lg=ctx.createRadialGradient(armX+12,armY-8,0,armX+12,armY-8,60*(1-i*.12));lg.addColorStop(0,'rgba(255,200,80,.28)');lg.addColorStop(1,'transparent');ctx.fillStyle=lg;ctx.fillRect(0,0,W,H);
+        ctx.beginPath();ctx.arc(armX+12,armY-8,4*(1-i*.08),0,Math.PI*2);ctx.fillStyle='rgba(255,230,120,.95)';ctx.fill();
+        const cone=ctx.createLinearGradient(armX+12,armY,armX+12,p.baseY);cone.addColorStop(0,'rgba(255,200,80,.13)');cone.addColorStop(1,'transparent');ctx.fillStyle=cone;const cw=24*(1-i*.1);ctx.beginPath();ctx.moveTo(armX+12-cw*.3,armY);ctx.lineTo(armX+12-cw,p.baseY);ctx.lineTo(armX+12+cw,p.baseY);ctx.lineTo(armX+12+cw*.3,armY);ctx.closePath();ctx.fill();
+      }else{
+        const fl=Math.sin(t*7+i*2)>.2;ctx.beginPath();ctx.arc(armX+12,armY-8,4*(1-i*.08),0,Math.PI*2);ctx.fillStyle=fl?'rgba(255,59,48,.9)':'rgba(255,59,48,.15)';ctx.fill();
+        if(fl){const rg=ctx.createRadialGradient(armX+12,armY-8,0,armX+12,armY-8,20);rg.addColorStop(0,'rgba(255,59,48,.22)');rg.addColorStop(1,'transparent');ctx.fillStyle=rg;ctx.fillRect(0,0,W,H)}
+        ctx.fillStyle='rgba(0,0,0,.38)';ctx.beginPath();ctx.ellipse(armX+12,p.baseY-p.h*.5,45*(1-i*.12),p.h*.5,0,0,Math.PI*2);ctx.fill();
+      }
+    });
+    const px=W*.44,py=H*.82;ctx.fillStyle='rgba(255,255,255,.15)';ctx.beginPath();ctx.arc(px,py-18,6,0,Math.PI*2);ctx.fill();ctx.fillRect(px-4,py-12,8,18);ctx.fillRect(px-7,py+4,6,12);ctx.fillRect(px+1,py+4,6,12);
+    ctx.fillStyle='rgba(255,150,50,.9)';ctx.font=`bold ${Math.max(10,H*.055)}px 'Space Grotesk',sans-serif`;ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillText('LAMPADAIRES EN PANNE — ZONE SOMBRE',W/2,H-6);
+    requestAnimationFrame(frame);
+  }requestAnimationFrame(frame);
+})();
+
+/* ─── SCENE WASTE ─── */
+(function(){
+  const c=document.getElementById('scene-waste');if(!c)return;
+  const ctx=c.getContext('2d');let t=0;
+  function resize(){c.width=c.offsetWidth;c.height=c.offsetHeight}resize();
+  window.addEventListener('resize',resize);
+  function drawHouse(x,y,w,h,roof,wall){
+    ctx.fillStyle=wall;ctx.fillRect(x,y,w,h);ctx.strokeStyle='rgba(0,0,0,.25)';ctx.lineWidth=.5;ctx.strokeRect(x,y,w,h);
+    ctx.fillStyle=roof;ctx.beginPath();ctx.moveTo(x-3,y);ctx.lineTo(x+w/2,y-h*.3);ctx.lineTo(x+w+3,y);ctx.closePath();ctx.fill();
+    [[.08,.14,.28,.22],[.55,.14,.28,.22],[.18,.48,.6,.28]].forEach(([wx,wy,ww,wh])=>{ctx.fillStyle='rgba(255,220,100,.4)';ctx.fillRect(x+w*wx,y+h*wy,w*ww,h*wh)});
+  }
+  function frame(ts){
+    t=ts/1000;const W=c.width,H=c.height;ctx.clearRect(0,0,W,H);
+    const sky=ctx.createLinearGradient(0,0,0,H*.42);sky.addColorStop(0,'#2a5a9a');sky.addColorStop(1,'#7ab0e0');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H*.42);
+    const sunX=W*.78,sunY=H*.11;const sunG=ctx.createRadialGradient(sunX,sunY,0,sunX,sunY,55);sunG.addColorStop(0,'rgba(255,240,120,1)');sunG.addColorStop(1,'transparent');ctx.fillStyle=sunG;ctx.fillRect(sunX-55,sunY-55,110,110);
+    ctx.beginPath();ctx.arc(sunX,sunY,13,0,Math.PI*2);ctx.fillStyle='rgba(255,250,180,.95)';ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,.7)';[[W*.12,H*.08,50,16],[W*.38,H*.05,70,18]].forEach(([cx,cy,rw,rh])=>{ctx.beginPath();ctx.ellipse(cx,cy,rw,rh,0,0,Math.PI*2);ctx.fill()});
+    const ground=ctx.createLinearGradient(0,H*.42,0,H);ground.addColorStop(0,'#3a3428');ground.addColorStop(1,'#252018');ctx.fillStyle=ground;ctx.fillRect(0,H*.42,W,H*.58);
+    ctx.strokeStyle='rgba(0,0,0,.15)';ctx.lineWidth=.5;for(let i=0;i<9;i++){ctx.beginPath();ctx.moveTo(i*W/8,H*.42);ctx.lineTo(i*W/8,H);ctx.stroke()}
+    [{x:W*.0,y:H*.18,w:W*.18,h:H*.26,r:'#5a2808',wa:'#c89860'},{x:W*.19,y:H*.15,w:W*.14,h:H*.28,r:'#4a3010',wa:'#b87848'},{x:W*.34,y:H*.12,w:W*.2,h:H*.3,r:'#6a2a0a',wa:'#d4a870'},{x:W*.55,y:H*.16,w:W*.16,h:H*.26,r:'#4a2010',wa:'#c09060'},{x:W*.72,y:H*.13,w:W*.18,h:H*.29,r:'#5a3010',wa:'#c8a060'},{x:W*.91,y:H*.17,w:W*.12,h:H*.25,r:'#4a2808',wa:'#b88858'}].forEach(h=>drawHouse(h.x,h.y,h.w,h.h,h.r,h.wa));
+    ctx.fillStyle='#302820';ctx.fillRect(0,H*.41,W,H*.04);
+    ctx.fillStyle='#2a3510';ctx.beginPath();ctx.ellipse(W*.12,H*.65,15,8,0,0,Math.PI*2);ctx.fill();ctx.fillRect(W*.12-15,H*.58,30,14);
+    const pX=W*.48,pY=H*.74;
+    [{ox:-40,oy:4,rx:36,ry:12,c:'#2a1e08'},{ox:8,oy:0,rx:30,ry:10,c:'#1a2a08'},{ox:-18,oy:-12,rx:26,ry:9,c:'#2a1808'},{ox:20,oy:-10,rx:22,ry:8,c:'#0e1e08'},{ox:-6,oy:-22,rx:20,ry:7,c:'#2a2008'},{ox:16,oy:-20,rx:16,ry:6,c:'#1e2a10'},{ox:0,oy:-30,rx:12,ry:5,c:'#281808'}].forEach(({ox,oy,rx,ry,c})=>{ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(pX+ox,pY+oy,rx,ry,0,0,Math.PI*2);ctx.fill()});
+    [[W*.28,H*.71,'#1e2a08',-.15],[W*.33,H*.76,'#2a1e0a',.1],[W*.62,H*.7,'#0e1e0a',.2],[W*.67,H*.76,'#2a200a',-.1]].forEach(([sx,sy,sc,rot])=>{ctx.save();ctx.translate(sx,sy);ctx.rotate(rot);ctx.fillStyle=sc;ctx.beginPath();ctx.ellipse(0,0,13,9,0,0,Math.PI*2);ctx.fill();ctx.restore()});
+    for(let i=0;i<8;i++){const fx=pX+Math.sin(t*3.2+i*1.2)*38+Math.cos(t*2.1+i)*18;const fy=pY-28+Math.sin(t*4.1+i*.9)*16;ctx.fillStyle='rgba(0,0,0,.8)';ctx.beginPath();ctx.arc(fx,fy,1.4,0,Math.PI*2);ctx.fill()}
+    const stink=ctx.createRadialGradient(pX,pY-20,5,pX,pY-20,85);stink.addColorStop(0,'rgba(90,160,20,.2)');stink.addColorStop(1,'transparent');ctx.fillStyle=stink;ctx.fillRect(pX-85,pY-105,170,105);
+    for(let i=0;i<4;i++){const ox=pX-28+i*20,progress=((t*.6+i*.35)%1),oy=pY-20-progress*52,oa=Math.sin(progress*Math.PI)*.55;ctx.strokeStyle=`rgba(100,170,25,${oa})`;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(ox,oy);ctx.quadraticCurveTo(ox+9,oy-11,ox+2,oy-24);ctx.stroke()}
+    ctx.fillStyle='rgba(100,210,50,.9)';ctx.font=`bold ${Math.max(10,H*.055)}px 'Space Grotesk',sans-serif`;ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillText('ACCUMULATION DE DÉCHETS — RISQUE SANITAIRE',W/2,H-6);
+    requestAnimationFrame(frame);
+  }requestAnimationFrame(frame);
+})();
+
+/* ─── SCENE FLOOD ─── */
+(function(){
+  const c=document.getElementById('scene-flood');if(!c)return;
+  const ctx=c.getContext('2d');let t=0;
+  function resize(){c.width=c.offsetWidth;c.height=c.offsetHeight}resize();
+  window.addEventListener('resize',resize);
+  const drops=[];for(let i=0;i<120;i++)drops.push({x:Math.random(),y:Math.random(),s:.3+Math.random()*.7,sp:.004+Math.random()*.006});
+  function drawHouse(x,y,w,h,wL,roof,wall,wins){
+    ctx.fillStyle=wall;ctx.fillRect(x,y,w,h);ctx.strokeStyle='rgba(0,0,0,.3)';ctx.lineWidth=.5;ctx.strokeRect(x,y,w,h);
+    ctx.fillStyle=roof;ctx.beginPath();ctx.moveTo(x-3,y);ctx.lineTo(x+w/2,y-h*.35);ctx.lineTo(x+w+3,y);ctx.closePath();ctx.fill();
+    wins.forEach(([wx,wy,ww,wh])=>{const winY=y+wy;ctx.fillStyle=winY+wh>wL?'rgba(20,50,100,.4)':'rgba(255,230,120,.7)';ctx.fillRect(x+wx,winY,ww,wh)});
+    const dX=x+w*.35,dY=y+h*.65,dW=w*.25,dH=h*.35;ctx.fillStyle=dY+dH>wL?'rgba(20,40,80,.5)':'rgba(80,50,30,.8)';ctx.fillRect(dX,dY,dW,dH);
+  }
+  function frame(ts){
+    t=ts/1000;const W=c.width,H=c.height;ctx.clearRect(0,0,W,H);
+    const sky=ctx.createLinearGradient(0,0,0,H*.5);sky.addColorStop(0,'#1a2535');sky.addColorStop(1,'#1e3045');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H*.5);
+    [[W*.15,H*.08,70,25],[W*.45,H*.05,90,30],[W*.75,H*.1,65,22],[W*.3,H*.15,55,18]].forEach(([cx,cy,cr,ch])=>{ctx.fillStyle='rgba(40,55,75,.8)';ctx.beginPath();ctx.ellipse(cx,cy,cr,ch,0,0,Math.PI*2);ctx.fill()});
+    if(Math.sin(t*3.7)>.88){ctx.fillStyle='rgba(180,220,255,.05)';ctx.fillRect(0,0,W,H*.5)}
+    const wY=H*.58+Math.sin(t*.6)*3;
+    const wg=ctx.createLinearGradient(0,wY,0,H);wg.addColorStop(0,'rgba(20,70,160,.85)');wg.addColorStop(1,'rgba(8,30,80,.95)');ctx.fillStyle=wg;ctx.fillRect(0,wY,W,H-wY);
+    const houses=[{x:W*.04,y:H*.28,w:W*.18,h:H*.36,r:'#3a2010',wa:'#c8a878',wi:[[3,H*.06,W*.06,H*.08],[W*.1,H*.06,W*.06,H*.08],[3,H*.18,W*.14,H*.1]]},{x:W*.26,y:H*.32,w:W*.14,h:H*.3,r:'#2a1808',wa:'#b89060',wi:[[3,H*.05,W*.05,H*.07],[W*.07,H*.05,W*.05,H*.07]]},{x:W*.44,y:H*.24,w:W*.2,h:H*.38,r:'#4a2808',wa:'#d4a870',wi:[[4,H*.06,W*.07,H*.09],[W*.11,H*.06,W*.07,H*.09],[4,H*.2,W*.16,H*.1]]},{x:W*.68,y:H*.30,w:W*.15,h:H*.32,r:'#382010',wa:'#c09060',wi:[[3,H*.05,W*.05,H*.07],[W*.08,H*.05,W*.05,H*.07]]},{x:W*.87,y:H*.34,w:W*.13,h:H*.28,r:'#2a1808',wa:'#b88858',wi:[[2,H*.05,W*.04,H*.07]]}];
+    houses.forEach(h=>drawHouse(h.x,h.y,h.w,h.h,wY,h.r,h.wa,h.wi));
+    ctx.fillStyle='rgba(15,60,140,.5)';ctx.fillRect(0,wY,W,H-wY);
+    for(let i=0;i<4;i++){const wy=wY+i*11;ctx.strokeStyle=`rgba(80,140,255,${.14-i*.03})`;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,wy);for(let x=0;x<=W;x+=4){ctx.lineTo(x,wy+Math.sin(x*.03+t*2+i*.8)*2.5)}ctx.stroke()}
+    [[W*.3,wY+8,20,5],[W*.6,wY+12,14,6],[W*.75,wY+6,17,4]].forEach(([ox,oy,rw,rh])=>{const drift=Math.sin(t*.8+(ox/W)*3)*14;ctx.fillStyle='rgba(139,90,43,.65)';ctx.beginPath();ctx.ellipse(ox+drift,oy,rw,rh,0,0,Math.PI*2);ctx.fill()});
+    drops.forEach(d=>{d.y+=d.sp;if(d.y>1)d.y=0;const dx=d.x*W+(d.y-.5)*30,dy=d.y*H,rl=11*d.s;ctx.strokeStyle=`rgba(150,200,255,${.5*d.s})`;ctx.lineWidth=.8*d.s;ctx.beginPath();ctx.moveTo(dx,dy);ctx.lineTo(dx-rl*.15,dy+rl);ctx.stroke();if(dy>wY&&dy<wY+18){ctx.strokeStyle=`rgba(100,180,255,${.28*d.s})`;ctx.lineWidth=.6;ctx.beginPath();ctx.arc(dx,wY,2.5*d.s,Math.PI,Math.PI*2);ctx.stroke()}});
+    const aX=W*.5,aY=H*.2,pulse=Math.abs(Math.sin(t*2));ctx.fillStyle=`rgba(255,59,48,${.13+pulse*.1})`;ctx.beginPath();ctx.arc(aX,aY,18,0,Math.PI*2);ctx.fill();ctx.fillStyle='rgba(255,59,48,.9)';ctx.font=`bold ${H*.11}px sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('⚠',aX,aY);
+    ctx.fillStyle='rgba(100,180,255,.92)';ctx.font=`bold ${Math.max(10,H*.055)}px 'Space Grotesk',sans-serif`;ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillText('QUARTIER SUBMERGÉ — MAISONS INONDÉES',W/2,H-6);
+    requestAnimationFrame(frame);
+  }requestAnimationFrame(frame);
+})();
+
+/* ─── CITY 3D CANVAS ─── */
+(function(){
+  const c=document.getElementById('city3dCanvas');if(!c)return;
+  const ctx=c.getContext('2d');let t=0;
+  function resize(){c.width=c.offsetWidth;c.height=c.offsetHeight}resize();
+  window.addEventListener('resize',resize);
+  const blds=[];
+  for(let i=0;i<45;i++)blds.push({x:Math.random()*500+20,y:180+Math.random()*100,w:18+Math.random()*32,h:25+Math.random()*130,broken:Math.random()>.6,lit:Math.random()>.3});
+  blds.sort((a,b)=>a.y-b.y);
+  function frame(ts){
+    t=ts/1000;const W=c.width,H=c.height;
+    ctx.clearRect(0,0,W,H);
+    const sky=ctx.createLinearGradient(0,0,0,H*.55);
+    sky.addColorStop(0,'#060610');sky.addColorStop(1,'#101828');
+    ctx.fillStyle=sky;ctx.fillRect(0,0,W,H*.55);
+    ctx.fillStyle='#0a0a0e';ctx.fillRect(0,H*.55,W,H*.45);
+    ctx.strokeStyle='rgba(200,255,0,.15)';ctx.lineWidth=1.5;ctx.setLineDash([10,8]);
+    ctx.beginPath();ctx.moveTo(40,H*.8);ctx.lineTo(W*.45,H*.75);ctx.stroke();ctx.setLineDash([]);
+    blds.forEach(b=>{
+      ctx.fillStyle='#121218';ctx.fillRect(b.x,b.y-b.h,b.w,b.h);
+      ctx.strokeStyle='#1c1c24';ctx.lineWidth=.5;ctx.strokeRect(b.x,b.y-b.h,b.w,b.h);
+      for(let wr=0;wr<5;wr++)for(let wc=0;wc<2;wc++){
+        const on=b.lit&&Math.sin(t*.4+b.x*.05+wr+wc)>-.2;
+        ctx.fillStyle=on?'rgba(200,255,0,.4)':'rgba(255,255,255,.03)';
+        ctx.fillRect(b.x+3+wc*8,b.y-b.h+8+wr*11,5,4);
+      }
+      if(b.broken){
+        const fl=Math.sin(t*7+b.x)>.2;
+        ctx.beginPath();ctx.arc(b.x+b.w/2,b.y-b.h-6,3,0,Math.PI*2);
+        ctx.fillStyle=fl?'rgba(255,59,48,.9)':'rgba(255,59,48,.12)';ctx.fill();
+      }
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+})();
+
+;(function() {
+  // ── APP JS ──────────────────────────────────────────
+  const CATS=[
+  {id:'road', ico:'🛣', name:'Route dégradée',    desc:'Nids-de-poule, fissures…', color:'#FF6B35'},
+  {id:'light',ico:'💡', name:'Lampadaire en panne',desc:'Éclairage absent, câble…',  color:'#FFD166'},
+  {id:'waste',ico:'🗑', name:'Déchets accumulés',  desc:'Tas de déchets, dépôt…',   color:'#C8FF00'},
+  {id:'flood',ico:'🌊', name:'Inondation',          desc:'Caniveau bouché, eau…',    color:'#5BC4F5'},
+];
+const REPORTS=[
+  {id:1,cat:'road', title:'Route dégradée',    addr:'Haie Vive, Cotonou',    status:'En cours', sc:'#FFD166', prog:45, time:'Il y a 2h',   ref:'#CR-2026-4401', votes:14, desc:'Grande fissure traversante sur toute la largeur de la route. Plusieurs motos ont failli tomber ce matin.'},
+  {id:2,cat:'light',title:'Lampadaire HS × 3', addr:'Jonquet, Cotonou',      status:'Traité',   sc:'#C8FF00', prog:100,time:'Il y a 5h',   ref:'#CR-2026-4388', votes:7,  desc:'Trois lampadaires consécutifs éteints depuis une semaine. Rue très fréquentée la nuit.'},
+  {id:3,cat:'flood',title:'Inondation rue',     addr:'Fidjrossè, Cotonou',   status:'Urgent',   sc:'#FF3B30', prog:10, time:'Il y a 30min',ref:'#CR-2026-4412', votes:22, desc:'Caniveau complètement obstrué. L\'eau monte rapidement et risque d\'envahir les maisons.'},
+  {id:4,cat:'waste',title:'Déchets accumulés',  addr:'Akpakpa, Cotonou',     status:'En attente',sc:'#888',  prog:0,  time:'Hier',         ref:'#CR-2026-4375', votes:5,  desc:'Grand dépôt de déchets en face de l\'école primaire. Odeurs fortes et présence de mouches.'},
+];
+
+let S={
+  tab:'home',
+  screen:'home',         // home | map | reports | profile | report | detail
+  reportStep:1,          // 1..4
+  selCat:null,
+  photo:false,
+  sending:false,
+  sent:false,
+  myTab:'mine',
+  votes:{1:14,2:7,3:22,4:5},
+  voted:[],
+  detailId:null,
+};
+
+function go(patch){Object.assign(S,patch);render()}
+
+function catColor(id){return (CATS.find(c=>c.id===id)||{color:'#888'}).color}
+function catIco(id){return (CATS.find(c=>c.id===id)||{ico:'❓'}).ico}
+
+function render(){
+  const root=document.getElementById('root');
+  if(S.screen==='home')    root.innerHTML=homeHTML();
+  else if(S.screen==='map')root.innerHTML=mapHTML();
+  else if(S.screen==='reports')root.innerHTML=reportsHTML();
+  else if(S.screen==='profile')root.innerHTML=profileHTML();
+  else if(S.screen==='report'&&!S.sent)root.innerHTML=reportHTML();
+  else if(S.screen==='report'&&S.sent)root.innerHTML=successHTML();
+  else if(S.screen==='detail')root.innerHTML=detailHTML();
+  bind();
+}
+
+/* ──────── HOME ──────── */
+function homeHTML(){
+  const mapPins=[{x:96,y:80,c:'#FF6B35',i:'🛣'},{x:255,y:125,c:'#FFD166',i:'💡'},{x:174,y:52,c:'#5BC4F5',i:'🌊'},{x:318,y:142,c:'#C8FF00',i:'🗑'}];
+  return `<div class="scrollable">
+    <div class="h-top"><div><div class="h-greet">Bonjour,</div><div class="h-name">Kofi Mensah</div></div><div class="avatar">KM</div></div>
+    <div class="alert"><div class="adot"></div><div class="alert-txt"><b>3 incidents actifs</b> dans votre quartier — Haie Vive, Cotonou</div></div>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-v lime" style="font-family:'Bebas Neue'">4</div><div class="stat-l">Mes signalements</div></div>
+      <div class="stat"><div class="stat-v" style="color:#FFD166;font-family:'Bebas Neue'">14</div><div class="stat-l">En cours ville</div></div>
+      <div class="stat"><div class="stat-v" style="color:#FF6B35;font-family:'Bebas Neue'">2</div><div class="stat-l">Résolus ce mois</div></div>
+    </div>
+    <div class="sec-title">Catégories</div>
+    <div class="cats-grid">
+      ${CATS.map(c=>`<div class="cat-tile" data-nav-cat="${c.id}"><span class="cat-ico">${c.ico}</span><div class="cat-lbl" style="color:rgba(255,255,255,.45)">${c.name}</div></div>`).join('')}
+    </div>
+    <div class="sec-title">Carte en direct</div>
+    <div class="map-box" id="go-map">
+      <svg width="100%" height="175" style="position:absolute;top:0;left:0">
+        ${[0,1,2,3].map(i=>`<line x1="${i*95}" y1="0" x2="${i*93}" y2="175" stroke="rgba(255,255,255,.04)" stroke-width="1"/>`).join('')}
+        ${[0,1,2].map(i=>`<line x1="0" y1="${i*87}" x2="375" y2="${i*88}" stroke="rgba(255,255,255,.04)" stroke-width="1"/>`).join('')}
+        <line x1="0" y1="70" x2="375" y2="85" stroke="rgba(255,255,255,.09)" stroke-width="8"/>
+        <line x1="0" y1="128" x2="375" y2="120" stroke="rgba(255,255,255,.06)" stroke-width="5"/>
+        <line x1="92" y1="0" x2="100" y2="175" stroke="rgba(255,255,255,.09)" stroke-width="8"/>
+        <line x1="252" y1="0" x2="258" y2="175" stroke="rgba(255,255,255,.06)" stroke-width="5"/>
+        ${mapPins.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="20" fill="${p.c}" fill-opacity=".14"/><circle cx="${p.x}" cy="${p.y}" r="12" fill="${p.c}"/><text x="${p.x}" y="${p.y+4}" text-anchor="middle" dominant-baseline="middle" font-size="13">${p.i}</text>`).join('')}
+      </svg>
+      <div class="map-live"><div class="ldot"></div>Cotonou · Live</div>
+      <div class="map-expand">Agrandir →</div>
+    </div>
+    <div class="sec-title">Signalements récents</div>
+    <div class="recent-list">
+      ${REPORTS.map(r=>`<div class="r-item" data-detail="${r.id}">
+        <div class="rdot" style="background:${catColor(r.cat)}"></div>
+        <div class="r-info"><div class="r-lbl">${catIco(r.cat)} ${r.title}</div><div class="r-addr">${r.addr}</div></div>
+        <span class="r-badge" style="background:${r.sc}18;color:${r.sc};border:1px solid ${r.sc}33">${r.status}</span>
+        <div class="r-time">${r.time}</div>
+      </div>`).join('')}
+    </div>
+    <div style="height:16px"></div>
+  </div>
+  <div class="fab-wrap"><button class="fab" id="go-report"><span style="font-size:20px">📍</span>SIGNALER UN PROBLÈME</button></div>
+  ${bnav('home')}`;
+}
+
+/* ──────── CARTE ──────── */
+function mapHTML(){
+  const mapPins=[{x:96,y:150,c:'#FF6B35',i:'🛣'},{x:255,y:220,c:'#FFD166',i:'💡'},{x:174,y:100,c:'#5BC4F5',i:'🌊'},{x:318,y:260,c:'#C8FF00',i:'🗑'},{x:140,y:300,c:'#FF6B35',i:'🛣'},{x:290,y:120,c:'#FFD166',i:'💡'}];
+  return `<div style="display:flex;flex-direction:column;flex:1;overflow:hidden">
+    <div style="padding:18px 22px 12px;flex-shrink:0"><div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:#fff;line-height:1">Carte des incidents</div><div style="font-size:11px;color:rgba(255,255,255,.3);margin-top:3px">6 incidents actifs · Cotonou</div></div>
+    <div class="map-filter">
+      <div class="mf all">Tous</div>
+      ${CATS.map(c=>`<div class="mf" style="color:${c.color}" data-filter="${c.id}">${c.ico} ${c.name.split(' ')[0]}</div>`).join('')}
+    </div>
+    <div class="full-map">
+      <svg width="100%" height="100%" style="position:absolute;top:0;left:0">
+        ${[0,1,2,3,4].map(i=>`<line x1="${i*80}" y1="0" x2="${i*78}" y2="500" stroke="rgba(255,255,255,.04)" stroke-width="1"/>`).join('')}
+        ${[0,1,2,3,4,5].map(i=>`<line x1="0" y1="${i*70}" x2="375" y2="${i*70+2}" stroke="rgba(255,255,255,.04)" stroke-width="1"/>`).join('')}
+        <line x1="0" y1="120" x2="375" y2="138" stroke="rgba(255,255,255,.09)" stroke-width="9"/>
+        <line x1="0" y1="220" x2="375" y2="210" stroke="rgba(255,255,255,.06)" stroke-width="6"/>
+        <line x1="0" y1="320" x2="375" y2="312" stroke="rgba(255,255,255,.05)" stroke-width="5"/>
+        <line x1="95" y1="0" x2="104" y2="500" stroke="rgba(255,255,255,.09)" stroke-width="9"/>
+        <line x1="220" y1="0" x2="228" y2="500" stroke="rgba(255,255,255,.07)" stroke-width="7"/>
+        <line x1="330" y1="0" x2="336" y2="500" stroke="rgba(255,255,255,.05)" stroke-width="5"/>
+        ${mapPins.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="24" fill="${p.c}" fill-opacity=".12"/><circle cx="${p.x}" cy="${p.y}" r="14" fill="${p.c}"/><text x="${p.x}" y="${p.y+5}" text-anchor="middle" dominant-baseline="middle" font-size="14">${p.i}</text>`).join('')}
+      </svg>
+      <div class="map-detail-card" data-detail="3">
+        <div class="mdc-ico" style="background:rgba(91,196,245,.15)">🌊</div>
+        <div class="mdc-info"><div class="mdc-title">Inondation — Fidjrossè</div><div class="mdc-sub">Il y a 30min · Urgent · Appuyer pour voir</div></div>
+        <div class="mdc-arr">›</div>
+      </div>
+    </div>
+  </div>
+  ${bnav('map')}`;
+}
+
+/* ──────── MES RAPPORTS ──────── */
+function reportsHTML(){
+  const mine=REPORTS.slice(0,3);
+  const city=REPORTS;
+  const list=S.myTab==='mine'?mine:city;
+  return `<div style="display:flex;flex-direction:column;flex:1;overflow:hidden">
+    <div style="padding:18px 22px 12px;flex-shrink:0"><div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:#fff;line-height:1">Signalements</div></div>
+    <div class="my-tabs" style="flex-shrink:0">
+      <button class="my-tab ${S.myTab==='mine'?'on':'off'}" data-mytab="mine">Mes rapports</button>
+      <button class="my-tab ${S.myTab==='city'?'on':'off'}" data-mytab="city">Ma ville</button>
+    </div>
+    <div class="scrollable">
+      ${list.map(r=>`<div class="my-report" data-detail="${r.id}">
+        <div class="mr-top">
+          <div class="mr-ico" style="background:${catColor(r.cat)}18">${catIco(r.cat)}</div>
+          <div class="mr-info"><div class="mr-title">${r.title}</div><div class="mr-addr">${r.addr}</div></div>
+          <span class="mr-badge" style="background:${r.sc}18;color:${r.sc};border:1px solid ${r.sc}33">${r.status}</span>
+        </div>
+        <div class="mr-bar"><div class="mr-bar-fill" style="width:${r.prog}%;background:${r.sc}"></div></div>
+        <div class="mr-footer"><div class="mr-time">${r.time}</div><div class="mr-ref">${r.ref}</div></div>
+      </div>`).join('')}
+      <div style="height:12px"></div>
+    </div>
+  </div>
+  ${bnav('reports')}`;
+}
+
+/* ──────── PROFIL ──────── */
+function profileHTML(){
+  return `<div style="display:flex;flex-direction:column;flex:1;overflow:hidden">
+    <div style="padding:18px 22px 4px;flex-shrink:0"><div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:#fff;line-height:1">Mon profil</div></div>
+    <div class="scrollable">
+      <div class="prof-hero">
+        <div class="prof-avatar">KM</div>
+        <div><div class="prof-name">Kofi Mensah</div><div class="prof-city">Haie Vive, Cotonou</div><div class="prof-level">⭐ Niveau 3 — Citoyen actif</div></div>
+      </div>
+      <div class="xp-bar-wrap">
+        <div class="xp-label"><span>XP : 620 / 1000</span><span style="color:#C8FF00">Niveau 4 →</span></div>
+        <div class="xp-track"><div class="xp-fill"></div></div>
+      </div>
+      <div class="sec-title" style="padding-top:4px">Badges obtenus</div>
+      <div class="badges-row">
+        ${[{ico:'🥇',name:'Premier signalement',lit:true},{ico:'🔥',name:'3 signalements',lit:true},{ico:'🏙',name:'Citoyen actif',lit:true},{ico:'🌟',name:'5 votes reçus',lit:false},{ico:'🛡',name:'Référent quartier',lit:false}].map(b=>`<div class="badge-card ${b.lit?'lit':''}"><span class="badge-ico">${b.ico}</span><div class="badge-name">${b.name}</div></div>`).join('')}
+      </div>
+      <div class="sec-title">Statistiques</div>
+      <div class="prof-stats">
+        <div class="ps"><div class="ps-val lime" style="font-family:'Bebas Neue'">4</div><div class="ps-lbl">Signalements envoyés</div></div>
+        <div class="ps"><div class="ps-val" style="color:#FFD166;font-family:'Bebas Neue'">2</div><div class="ps-lbl">Problèmes résolus</div></div>
+        <div class="ps"><div class="ps-val" style="color:#5BC4F5;font-family:'Bebas Neue'">620</div><div class="ps-lbl">Points citoyens</div></div>
+        <div class="ps"><div class="ps-val" style="color:#FF6B35;font-family:'Bebas Neue'">31</div><div class="ps-lbl">Votes reçus</div></div>
+      </div>
+      <div class="sec-title">Paramètres</div>
+      ${[['🔔','Notifications','›'],['🌍','Langue — Français','›'],['🔒','Confidentialité','›'],['❓','Aide & Support','›']].map(([i,l,a])=>`<div class="prof-row"><div class="prof-row-ico">${i}</div><div class="prof-row-lbl">${l}</div><div class="prof-row-arr">${a}</div></div>`).join('')}
+      <div style="height:16px"></div>
+    </div>
+  </div>
+  ${bnav('profile')}`;
+}
+
+/* ──────── SIGNALEMENT ──────── */
+function reportHTML(){
+  const titles=['Quel est le problème ?','Ajoutez une photo','Localisez l\'incident','Confirmez et envoyez'];
+  const descs=['Choisissez la catégorie la plus adaptée.','Une image claire aide la mairie à agir plus vite.','Votre position GPS est détectée automatiquement.','Relisez avant d\'envoyer à la municipalité.'];
+  const dots=[1,2,3,4].map(n=>`<div class="pd ${n<S.reportStep?'done':n===S.reportStep?'cur':'todo'}"></div>`).join('');
+  return `<div class="screen">
+    <div class="page-header">
+      <button class="back" id="rp-back">←</button>
+      <div><div class="page-hed">Nouveau signalement</div><div class="page-sub">Étape ${S.reportStep} sur 4</div></div>
+    </div>
+    <div class="prog-dots">${dots}</div>
+    <div class="step-body">
+      <div class="s-hed">${titles[S.reportStep-1]}</div>
+      <div class="s-sub">${descs[S.reportStep-1]}</div>
+      ${S.reportStep===1?rStep1():S.reportStep===2?rStep2():S.reportStep===3?rStep3():rStep4()}
+    </div>
+    ${S.reportStep<4?`<div class="next-wrap"><button class="next" id="rp-next" ${(S.reportStep===1&&!S.selCat)||(S.reportStep===2&&!S.photo)?'disabled':''}>CONTINUER →</button></div>`:''}
+  </div>`;
+}
+
+function rStep1(){
+  return `<div class="cat-grid2">
+    ${CATS.map(c=>`<button class="cat2" data-selcat="${c.id}" style="border-color:${S.selCat===c.id?c.color:'transparent'};background:${S.selCat===c.id?c.color+'18':'rgba(255,255,255,.04)'}">
+      <span class="cat2-ico">${c.ico}</span>
+      <div class="cat2-name" style="color:${S.selCat===c.id?c.color:'rgba(255,255,255,.75)'}">${c.name}</div>
+      <div class="cat2-desc">${c.desc}</div>
+    </button>`).join('')}
+  </div>`;
+}
+
+function rStep2(){
+  return `<div>
+    <button class="photo-zone ${S.photo?'taken':''}" id="photo-btn">
+      <span class="photo-ico">${S.photo?'✅':'📷'}</span>
+      <span class="photo-lbl" style="color:${S.photo?'#C8FF00':'rgba(255,255,255,.5)'}">${S.photo?'Photo ajoutée':'Prendre une photo'}</span>
+      <span class="photo-hint">${S.photo?'IA : problème détecté — confiance 94 %':'Cliquez pour simuler la prise de photo'}</span>
+    </button>
+    <textarea placeholder="Description optionnelle… ex: nid-de-poule de 30 cm devant l'école"></textarea>
+  </div>`;
+}
+
+function rStep3(){
+  return `<div>
+    <div class="loc-map">
+      <svg width="100%" height="148" style="position:absolute;top:0;left:0">
+        ${[0,1,2,3].map(i=>`<line x1="${i*95}" y1="0" x2="${i*93}" y2="148" stroke="rgba(255,255,255,.04)" stroke-width="1"/>`).join('')}
+        ${[0,1].map(i=>`<line x1="0" y1="${i*90}" x2="375" y2="${i*90+3}" stroke="rgba(255,255,255,.04)" stroke-width="1"/>`).join('')}
+        <line x1="0" y1="65" x2="375" y2="78" stroke="rgba(255,255,255,.1)" stroke-width="8"/>
+        <line x1="110" y1="0" x2="118" y2="148" stroke="rgba(255,255,255,.1)" stroke-width="8"/>
+        <circle cx="188" cy="74" r="28" fill="rgba(200,255,0,.1)"/>
+        <circle cx="188" cy="74" r="6" fill="#C8FF00"/>
+      </svg>
+      <div class="loc-pulse"></div>
+      <span class="loc-pin">📍</span>
+    </div>
+    <div class="loc-info">
+      <div class="li-row"><span class="li-ico">📍</span><div><div class="li-k">Adresse détectée</div><div class="li-v">12 Rue de la Paix, Haie Vive, Cotonou</div></div></div>
+      <div class="li-row"><span class="li-ico">🎯</span><div><div class="li-k">Précision GPS</div><div class="li-v lime">± 5 mètres</div></div></div>
+      <div class="li-row"><span class="li-ico">🏛</span><div><div class="li-k">Mairie compétente</div><div class="li-v">Mairie de Cotonou — 1er arrondissement</div></div></div>
+    </div>
+  </div>`;
+}
+
+function rStep4(){
+  const cat=CATS.find(c=>c.id===S.selCat)||CATS[0];
+  return `<div>
+    <div class="recap-card">
+      ${[{ico:cat.ico,k:'Catégorie',v:cat.name},{ico:'📷',k:'Photo',v:'1 photo · IA : 94 % de confiance'},{ico:'📍',k:'Adresse',v:'12 Rue de la Paix, Haie Vive, Cotonou'},{ico:'🏛',k:'Destinataire',v:'Mairie de Cotonou — 1er arr.'},{ico:'⚡',k:'Priorité estimée',v:'Moyenne · intervention sous 72 h'}].map(r=>`<div class="rr"><span class="rr-ico">${r.ico}</span><div><div class="rr-k">${r.k}</div><div class="rr-v">${r.v}</div></div></div>`).join('')}
+    </div>
+    <div class="insight"><span class="ins-ico">💡</span><div class="ins-txt"><span>3 citoyens</span> ont signalé des problèmes similaires dans ce quartier ce mois-ci. Votre signalement renforcera la priorité de ce secteur.</div></div>
+    <button class="next" id="rp-send" ${S.sending?'disabled':''} style="width:100%">${S.sending?'Envoi en cours…':'ENVOYER À LA MAIRIE →'}</button>
+  </div>`;
+}
+
+/* ──────── SUCCESS ──────── */
+function successHTML(){
+  return `<div class="screen">
+    <div class="success">
+      <div class="s-ring">✅</div>
+      <div class="s-big">Signalement reçu !</div>
+      <div class="s-desc">La mairie de Cotonou a été notifiée. Vous recevrez une notification dès qu'une équipe est assignée.</div>
+      <div class="s-ref"><div class="s-ref-l">Référence</div><div class="s-ref-v">#CR-2026-4471</div><div class="s-ref-e">Délai estimé : 3 – 5 jours ouvrés</div></div>
+      <div class="s-rewards">
+        <div class="s-rew"><div class="s-rew-v" style="color:#FFD166">+10</div><div class="s-rew-l">Points citoyens</div></div>
+        <div class="s-rew"><div class="s-rew-v" style="color:#FF6B35">🥉</div><div class="s-rew-l">Badge débloqué</div></div>
+        <div class="s-rew"><div class="s-rew-v lime" style="font-family:'Bebas Neue'">5</div><div class="s-rew-l">Signalements</div></div>
+      </div>
+      <button class="s-home" id="go-home-from-success">Retour à l'accueil</button>
+    </div>
+  </div>`;
+}
+
+/* ──────── DETAIL ──────── */
+function detailHTML(){
+  const r=REPORTS.find(x=>x.id===S.detailId)||REPORTS[0];
+  const cat=CATS.find(c=>c.id===r.cat)||CATS[0];
+  const voted=S.voted.includes(r.id);
+  const mapH=160;
+  return `<div class="screen">
+    <div class="page-header" style="padding-bottom:12px">
+      <button class="back" id="det-back">←</button>
+      <div><div class="page-hed">Détail du signalement</div><div class="page-sub">${r.ref}</div></div>
+    </div>
+    <div class="scrollable">
+      <div class="det-img">
+        <svg width="100%" height="${mapH}" style="position:absolute;top:0;left:0">
+          ${[0,1,2,3].map(i=>`<line x1="${i*95}" y1="0" x2="${i*93}" y2="${mapH}" stroke="rgba(255,255,255,.04)" stroke-width="1"/>`).join('')}
+          ${[0,1].map(i=>`<line x1="0" y1="${i*90}" x2="375" y2="${i*90+3}" stroke="rgba(255,255,255,.04)" stroke-width="1"/>`).join('')}
+          <line x1="0" y1="68" x2="375" y2="80" stroke="rgba(255,255,255,.1)" stroke-width="9"/>
+          <line x1="105" y1="0" x2="113" y2="${mapH}" stroke="rgba(255,255,255,.1)" stroke-width="9"/>
+          <circle cx="188" cy="80" r="30" fill="${cat.color}" fill-opacity=".15"/>
+          <circle cx="188" cy="80" r="15" fill="${cat.color}"/>
+          <text x="188" y="84" text-anchor="middle" dominant-baseline="middle" font-size="15">${cat.ico}</text>
+        </svg>
+      </div>
+      <div class="det-body">
+        <div class="det-title">${r.title}</div>
+        <div class="det-addr">📍 ${r.addr} · ${r.time}</div>
+        <span class="det-badge" style="background:${r.sc}18;color:${r.sc};border:1px solid ${r.sc}33">${r.status}</span>
+        <div class="det-info-grid">
+          <div class="det-info-tile"><div class="dit-k">Catégorie</div><div class="dit-v">${cat.ico} ${cat.name}</div></div>
+          <div class="det-info-tile"><div class="dit-k">Référence</div><div class="dit-v" style="font-size:11px">${r.ref}</div></div>
+          <div class="det-info-tile"><div class="dit-k">Mairie assignée</div><div class="dit-v" style="font-size:11px">Cotonou 1er arr.</div></div>
+          <div class="det-info-tile"><div class="dit-k">Votes citoyens</div><div class="dit-v lime" style="font-family:'Bebas Neue';font-size:20px">${S.votes[r.id]}</div></div>
+        </div>
+        <div class="det-desc">${r.desc}</div>
+        <div class="mr-bar" style="margin:0 0 16px"><div class="mr-bar-fill" style="width:${r.prog}%;background:${r.sc}"></div></div>
+        <button class="vote-big" id="vote-btn" style="background:${voted?cat.color+'22':'rgba(255,255,255,.05)'};border:${voted?`1.5px solid ${cat.color}`:'1.5px solid rgba(255,255,255,.1)'};color:${voted?cat.color:'rgba(255,255,255,.6)'}">
+          ${voted?'✓ Vous avez voté':'▲ Confirmer ce problème'}
+        </button>
+        <div style="height:16px"></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ──────── NAV ──────── */
+function bnav(active){
+  return `<div class="bnav">
+    ${[{id:'home',ico:'🏠',lbl:'Accueil'},{id:'map',ico:'🗺',lbl:'Carte'},{id:'reports',ico:'📋',lbl:'Rapports'},{id:'profile',ico:'👤',lbl:'Profil'}].map(n=>`
+      <div class="bn ${active===n.id?'on':''}" data-nav="${n.id}">
+        <div class="bn-ico">${n.ico}</div>
+        <div class="bn-lbl">${n.lbl}</div>
+        ${active===n.id?'<div class="bn-bar"></div>':''}
+      </div>`).join('')}
+  </div>`;
+}
+
+/* ──────── BIND ──────── */
+function bind(){
+  const q=sel=>document.querySelectorAll(sel);
+  const $=id=>document.getElementById(id);
+
+  q('[data-nav]').forEach(el=>el.onclick=()=>go({screen:el.dataset.nav,tab:el.dataset.nav}));
+  q('[data-nav-cat]').forEach(el=>el.onclick=()=>go({screen:'report',reportStep:1,selCat:el.dataset.navCat,photo:false,sending:false,sent:false}));
+  q('[data-detail]').forEach(el=>el.onclick=()=>go({screen:'detail',detailId:+el.dataset.detail}));
+  q('[data-selcat]').forEach(el=>el.onclick=()=>go({selCat:el.dataset.selcat}));
+  q('[data-mytab]').forEach(el=>el.onclick=()=>go({myTab:el.dataset.mytab}));
+  q('[data-filter]').forEach(el=>el.onclick=()=>{});
+
+  const goMap=$('go-map'); if(goMap)goMap.onclick=()=>go({screen:'map'});
+  const goRep=$('go-report'); if(goRep)goRep.onclick=()=>go({screen:'report',reportStep:1,selCat:null,photo:false,sending:false,sent:false});
+  const rpBack=$('rp-back'); if(rpBack)rpBack.onclick=()=>{if(S.reportStep>1)go({reportStep:S.reportStep-1});else go({screen:'home'})};
+  const rpNext=$('rp-next'); if(rpNext)rpNext.onclick=()=>{if(!rpNext.disabled)go({reportStep:S.reportStep+1})};
+  const photoBtn=$('photo-btn'); if(photoBtn)photoBtn.onclick=()=>go({photo:true});
+  const rpSend=$('rp-send'); if(rpSend)rpSend.onclick=()=>{go({sending:true});setTimeout(()=>go({sending:false,sent:true}),1800)};
+  const detBack=$('det-back'); if(detBack)detBack.onclick=()=>go({screen:S.tab});
+  const voteBtn=$('vote-btn'); if(voteBtn)voteBtn.onclick=()=>{if(!S.voted.includes(S.detailId))go({votes:{...S.votes,[S.detailId]:S.votes[S.detailId]+1},voted:[...S.voted,S.detailId]})};
+  const ghfs=$('go-home-from-success'); if(ghfs)ghfs.onclick=()=>go({screen:'home',sent:false});
+}
+
+render();
+  // expose inline-handler functions
+
+})();
+
+;(function() {
+  // ── DASH JS ──────────────────────────────────────────
+  const AGENTS=[
+  {id:'a1',name:'Koffi Dossou',initials:'KD',color:'#C8FF00',status:'dispo',tasks:0},
+  {id:'a2',name:'Aimé Boco',initials:'AB',color:'#FFD166',status:'mission',tasks:1},
+  {id:'a3',name:'Sèmèvo Gnonlonfin',initials:'SG',color:'#5BC4F5',status:'dispo',tasks:0},
+  {id:'a4',name:'Madeleine Houngbo',initials:'MH',color:'#FF6B35',status:'mission',tasks:2},
+];
+
+let REPORTS=[
+  {id:1,cat:'flood',ico:'🌊',title:'Inondation — Fidjrossè',addr:'Av. des Cocotiers, Fidjrossè',votes:22,minAgo:30,status:'urgent',ref:'#CR-2026-4412',priority:'Haute',agentId:null,desc:'Caniveau complètement obstrué. L\'eau monte et risque d\'envahir les maisons riveraines.',history:['Signalé par 22 citoyens — il y a 30 min']},
+  {id:2,cat:'road',ico:'🛣',title:'Chaussée effondrée — Menontin',addr:'Rue de Menontin, Cotonou',votes:19,minAgo:45,status:'urgent',ref:'#CR-2026-4415',priority:'Haute',agentId:null,desc:'Portion de route complètement effondrée suite aux pluies. Passage impossible pour les véhicules.',history:['Signalé par 19 citoyens — il y a 45 min']},
+  {id:3,cat:'road',ico:'🛣',title:'Route dégradée — Haie Vive',addr:'Rue de la Paix, Haie Vive',votes:14,minAgo:120,status:'en_cours',ref:'#CR-2026-4401',priority:'Moyenne',agentId:'a2',desc:'Grande fissure traversante. Plusieurs accidents de motos signalés.',history:['Signalé par 14 citoyens — il y a 2h','Assigné à Aimé Boco — il y a 1h30']},
+  {id:4,cat:'flood',ico:'🌊',title:'Caniveau bouché — Zogbohouè',addr:'Rue des Pêcheurs, Zogbohouè',votes:11,minAgo:90,status:'attente',ref:'#CR-2026-4409',priority:'Haute',agentId:null,desc:'Caniveau bouché depuis 3 jours. Eau stagnante, risque épidémique.',history:['Signalé par 11 citoyens — il y a 1h30']},
+  {id:5,cat:'waste',ico:'🗑',title:'Déchets — Dantokpa',addr:'Bord du lac, Dantokpa',votes:8,minAgo:200,status:'attente',ref:'#CR-2026-4405',priority:'Moyenne',agentId:null,desc:'Accumulation de déchets en bord de lac. Pollution visuelle et olfactive.',history:['Signalé par 8 citoyens — il y a 3h20']},
+  {id:6,cat:'light',ico:'💡',title:'Lampadaire HS × 3 — Jonquet',addr:'Bd. Saint-Michel, Jonquet',votes:7,minAgo:300,status:'en_cours',ref:'#CR-2026-4388',priority:'Moyenne',agentId:'a4',desc:'Trois lampadaires hors service. Insécurité nocturne signalée.',history:['Signalé par 7 citoyens — il y a 5h','Assigné à Madeleine Houngbo — il y a 3h']},
+  {id:7,cat:'waste',ico:'🗑',title:'Déchets — Akpakpa',addr:'Face école primaire, Akpakpa',votes:5,minAgo:1440,status:'attente',ref:'#CR-2026-4375',priority:'Moyenne',agentId:null,desc:'Déchets en face d\'école. Situation préoccupante pour les enfants.',history:['Signalé par 5 citoyens — hier']},
+  {id:8,cat:'light',ico:'💡',title:'Panne éclairage — Agla',addr:'Carrefour Agla, Cotonou',votes:4,minAgo:720,status:'attente',ref:'#CR-2026-4362',priority:'Basse',agentId:null,desc:'Quatre lampadaires en panne au carrefour principal.',history:['Signalé par 4 citoyens — il y a 12h']},
+  {id:9,cat:'road',ico:'🛣',title:'Nid-de-poule — Cadjèhoun',addr:'Rue des Banquiers, Cadjèhoun',votes:9,minAgo:180,status:'traite',ref:'#CR-2026-4398',priority:'Basse',agentId:'a1',desc:'Nid-de-poule réparé avec succès.',history:['Signalé par 9 citoyens — il y a 3h','Assigné à Koffi Dossou — il y a 2h','Résolu — il y a 30 min']},
+  {id:10,cat:'flood',ico:'🌊',title:'Rue inondée — Marina',addr:'Bd. de la Marina, Cotonou',votes:3,minAgo:600,status:'traite',ref:'#CR-2026-4350',priority:'Basse',agentId:'a3',desc:'Inondation résolue après intervention. Caniveau nettoyé.',history:['Signalé par 3 citoyens — il y a 10h','Assigné à Sèmèvo — il y a 8h','Résolu — il y a 5h']},
+];
+
+const CAT_COL={road:'#FF6B35',light:'#FFD166',waste:'#C8FF00',flood:'#5BC4F5'};
+const STATUS_META={
+  urgent:{label:'URGENT',bg:'rgba(255,59,48,.12)',color:'#FF8A80',border:'rgba(255,59,48,.25)'},
+  en_cours:{label:'EN COURS',bg:'rgba(255,213,102,.1)',color:'#FFD166',border:'rgba(255,213,102,.25)'},
+  attente:{label:'EN ATTENTE',bg:'rgba(255,255,255,.05)',color:'rgba(255,255,255,.38)',border:'#1c1c28'},
+  traite:{label:'✓ RÉSOLU',bg:'rgba(200,255,0,.08)',color:'#C8FF00',border:'rgba(200,255,0,.2)'},
+};
+
+let page='plaintes', catFilter='all', sort='votes', expandedId=null, selectedAgent=null, selectedEsc=null;
+
+// ── TOAST
+function toast(msg,ok=true){
+  const wrap=document.getElementById('toasts');
+  const el=document.createElement('div');
+  el.className='toast'+(ok?'':' error');
+  el.innerHTML=`<span>${ok?'✓':'✕'}</span><span>${msg}</span>`;
+  wrap.appendChild(el);
+  requestAnimationFrame(()=>{el.classList.add('show')});
+  setTimeout(()=>{el.classList.remove('show');setTimeout(()=>el.remove(),400)},2800);
+}
+
+// ── MODAL
+function openModal(title,content,actions){
+  document.getElementById('modal-title').textContent=title;
+  document.getElementById('modal-content').innerHTML=`<div class="modal-body">${content}</div><div class="modal-actions">${actions}</div>`;
+  document.getElementById('overlay').classList.add('show');
+}
+function closeModal(){document.getElementById('overlay').classList.remove('show');selectedAgent=null;selectedEsc=null;}
+document.getElementById('modal-close').onclick=closeModal;
+document.getElementById('overlay').onclick=e=>{if(e.target===document.getElementById('overlay'))closeModal()};
+
+// ── ASSIGN MODAL
+function openAssign(reportId){
+  const r=REPORTS.find(x=>x.id===reportId);
+  selectedAgent=null;
+  const agentRows=AGENTS.map(a=>{
+    const avail=a.status==='dispo';
+    return `<div class="agent-opt${avail?'':' opacity-40'}" data-agent="${a.id}" onclick="selectAgent('${a.id}',${avail})">
+      <div class="agent-av" style="background:${a.color}">${a.initials}</div>
+      <div class="agent-name">${a.name}</div>
+      <span class="agent-status" style="${avail?'background:rgba(200,255,0,.1);color:#C8FF00;border:1px solid rgba(200,255,0,.2)':'background:rgba(255,255,255,.05);color:rgba(255,255,255,.35);border:1px solid #151520'}">${avail?'DISPO':'EN MISSION'}</span>
+    </div>`;
+  }).join('');
+  openModal(
+    'Assigner une équipe',
+    `<div class="modal-section"><div class="modal-label">Plainte</div><div class="modal-desc">${r.ico} ${r.title} — ${r.addr}</div></div>
+     <div class="modal-section"><div class="modal-label">Choisir un agent disponible</div><div class="agents-list">${agentRows}</div></div>`,
+    `<button class="m-btn m-ghost" onclick="closeModal()">Annuler</button>
+     <button class="m-btn m-primary" id="assign-confirm-btn" disabled onclick="confirmAssign(${reportId})">Confirmer l'assignation</button>`
+  );
+}
+function selectAgent(agentId,avail){
+  if(!avail)return;
+  selectedAgent=agentId;
+  document.querySelectorAll('.agent-opt').forEach(el=>{
+    el.classList.toggle('selected',el.dataset.agent===agentId);
+  });
+  document.getElementById('assign-confirm-btn').disabled=false;
+}
+function confirmAssign(reportId){
+  if(!selectedAgent)return;
+  const r=REPORTS.find(x=>x.id===reportId);
+  const agent=AGENTS.find(a=>a.id===selectedAgent);
+  r.agentId=selectedAgent;
+  r.status='en_cours';
+  r.history.push(`Assigné à ${agent.name} — à l'instant`);
+  agent.status='mission';agent.tasks++;
+  closeModal();
+  toast(`${agent.name} assigné à « ${r.title} »`);
+  renderAll();
+}
+
+// ── ESCALADE MODAL
+function openEscalade(reportId){
+  const r=REPORTS.find(x=>x.id===reportId);
+  selectedEsc=null;
+  const opts=[
+    {id:'prefecture',ico:'🏛',title:'Escalader à la préfecture',desc:'Pour les incidents dépassant les compétences municipales'},
+    {id:'pompiers',ico:'🚒',title:'Alerter les pompiers',desc:'Urgence nécessitant une intervention immédiate'},
+    {id:'media',ico:'📢',title:'Communication publique',desc:'Informer les citoyens via les canaux officiels'},
+  ].map(o=>`<div class="esc-opt" data-esc="${o.id}" onclick="selectEsc('${o.id}')">
+    <span class="esc-ico">${o.ico}</span>
+    <div><div class="esc-title">${o.title}</div><div class="esc-desc">${o.desc}</div></div>
+  </div>`).join('');
+  openModal(
+    'Escalader l\'incident',
+    `<div class="modal-section"><div class="modal-label">Plainte</div><div class="modal-desc">${r.ico} ${r.title}</div></div>
+     <div class="modal-section"><div class="modal-label">Niveau d'escalade</div><div class="esc-options">${opts}</div></div>`,
+    `<button class="m-btn m-ghost" onclick="closeModal()">Annuler</button>
+     <button class="m-btn" id="esc-confirm-btn" disabled style="background:rgba(255,149,0,.15);color:#FFAB40;border:1px solid rgba(255,149,0,.3)" onclick="confirmEsc(${reportId})">Escalader</button>`
+  );
+}
+function selectEsc(id){
+  selectedEsc=id;
+  document.querySelectorAll('.esc-opt').forEach(el=>el.classList.toggle('selected',el.dataset.esc===id));
+  document.getElementById('esc-confirm-btn').disabled=false;
+}
+function confirmEsc(reportId){
+  const r=REPORTS.find(x=>x.id===reportId);
+  const labels={prefecture:'Escaladé à la préfecture',pompiers:'Pompiers alertés',media:'Communication publique déclenchée'};
+  r.priority='Haute';
+  r.history.push(`${labels[selectedEsc]||'Escaladé'} — à l'instant`);
+  closeModal();
+  toast(`Incident escaladé : ${labels[selectedEsc]||selectedEsc}`);
+  renderAll();
+}
+
+// ── RÉSOUDRE MODAL
+function openResolve(reportId){
+  const r=REPORTS.find(x=>x.id===reportId);
+  openModal(
+    'Marquer comme résolu',
+    `<div class="confirm-ico">✅</div>
+     <div class="confirm-msg">Confirmer la résolution de<br><strong>« ${r.title} »</strong> ?<br><br>Cette action notifiera les ${r.votes} citoyens ayant signalé ce problème.</div>`,
+    `<button class="m-btn m-ghost" onclick="closeModal()">Annuler</button>
+     <button class="m-btn m-primary" onclick="confirmResolve(${reportId})">✓ Confirmer résolution</button>`
+  );
+}
+function confirmResolve(reportId){
+  const r=REPORTS.find(x=>x.id===reportId);
+  const agent=AGENTS.find(a=>a.id===r.agentId);
+  r.status='traite';
+  r.history.push(`Résolu — à l'instant`);
+  if(agent){agent.status='dispo';if(agent.tasks>0)agent.tasks--;}
+  closeModal();
+  expandedId=null;
+  toast(`Résolution confirmée — ${r.votes} citoyens notifiés`);
+  renderAll();
+}
+
+// ── REJETER
+function openReject(reportId){
+  const r=REPORTS.find(x=>x.id===reportId);
+  openModal(
+    'Rejeter la plainte',
+    `<div class="confirm-ico">🗑</div>
+     <div class="confirm-msg">Rejeter la plainte<br><strong>« ${r.title} »</strong> ?<br><br>Le citoyen sera informé du rejet.</div>`,
+    `<button class="m-btn m-ghost" onclick="closeModal()">Annuler</button>
+     <button class="m-btn m-danger" onclick="confirmReject(${reportId})">Rejeter</button>`
+  );
+}
+function confirmReject(reportId){
+  REPORTS=REPORTS.filter(x=>x.id!==reportId);
+  closeModal();
+  expandedId=null;
+  toast('Plainte rejetée',false);
+  renderAll();
+}
+
+// ── RENDER
+function getList(){
+  const statusMap={plaintes:['urgent','attente'],en_cours:['en_cours'],traite:['traite'],agents:[]};
+  let d=page==='agents'?[...REPORTS]:REPORTS.filter(r=>statusMap[page]?.includes(r.status));
+  if(catFilter!=='all')d=d.filter(r=>r.cat===catFilter);
+  if(sort==='votes')d.sort((a,b)=>b.votes-a.votes);
+  else if(sort==='recent')d.sort((a,b)=>a.minAgo-b.minAgo);
+  else if(sort==='urgent')d.sort((a,b)=>{const o={urgent:0,en_cours:1,attente:2,traite:3};return o[a.status]-o[b.status]});
+  return d;
+}
+
+function updateNavCounts(){
+  document.getElementById('nav-plaintes-count').textContent=REPORTS.filter(r=>['urgent','attente'].includes(r.status)).length;
+  document.getElementById('nav-encours-count').textContent=REPORTS.filter(r=>r.status==='en_cours').length;
+  document.getElementById('nav-traite-count').textContent=REPORTS.filter(r=>r.status==='traite').length;
+}
+
+function renderSummary(){
+  const urgent=REPORTS.filter(r=>r.status==='urgent').length;
+  const attente=REPORTS.filter(r=>r.status==='attente').length;
+  const encours=REPORTS.filter(r=>r.status==='en_cours').length;
+  const traite=REPORTS.filter(r=>r.status==='traite').length;
+  document.getElementById('summary').innerHTML=`
+    <div class="sc"><span class="sc-ico">🔴</span><div><div class="sc-v" style="color:#FF3B30">${urgent}</div><div class="sc-l">Urgences</div></div></div>
+    <div class="sc"><span class="sc-ico">📋</span><div><div class="sc-v" style="color:#FF6B35">${attente}</div><div class="sc-l">En attente</div></div></div>
+    <div class="sc"><span class="sc-ico">👷</span><div><div class="sc-v" style="color:#FFD166">${encours}</div><div class="sc-l">En cours</div></div></div>
+    <div class="sc"><span class="sc-ico">✅</span><div><div class="sc-v" style="color:#C8FF00">${traite}</div><div class="sc-l">Résolus</div></div></div>`;
+}
+
+function renderFilters(){
+  if(page==='agents'){document.getElementById('tabs').innerHTML='';document.getElementById('filters').innerHTML='';return;}
+  document.getElementById('tabs').innerHTML='';
+  document.getElementById('filters').innerHTML=`
+    <span style="font-size:10px;color:rgba(255,255,255,.25);font-family:'JetBrains Mono',monospace">CATÉGORIE</span>
+    <div class="chip on" data-cat="all">Tout</div>
+    <div class="chip" data-cat="road">🛣 Routes</div>
+    <div class="chip" data-cat="light">💡 Éclairage</div>
+    <div class="chip" data-cat="waste">🗑 Déchets</div>
+    <div class="chip" data-cat="flood">🌊 Inondations</div>
+    <div class="sort-wrap">
+      <span class="sort-lbl">TRIER PAR</span>
+      <button class="srt on" data-sort="votes">▲ Signalements</button>
+      <button class="srt" data-sort="recent">🕐 Récent</button>
+      <button class="srt" data-sort="urgent">🔴 Urgence</button>
+    </div>`;
+  // restore state
+  document.querySelectorAll('[data-cat]').forEach(el=>el.classList.toggle('on',el.dataset.cat===catFilter));
+  document.querySelectorAll('[data-sort]').forEach(el=>el.classList.toggle('on',el.dataset.sort===sort));
+  document.querySelectorAll('[data-cat]').forEach(el=>el.onclick=()=>{catFilter=el.dataset.cat;renderAll()});
+  document.querySelectorAll('[data-sort]').forEach(el=>el.onclick=()=>{sort=el.dataset.sort;renderAll()});
+}
+
+function renderAgents(){
+  const list=document.getElementById('list');
+  list.innerHTML=AGENTS.map(a=>{
+    const myReports=REPORTS.filter(r=>r.agentId===a.id&&r.status!=='traite');
+    return `<div style="background:#0f1120;border:1px solid #151520;border-radius:14px;margin-bottom:10px;padding:16px">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:${myReports.length?'12':'0'}px">
+        <div style="width:42px;height:42px;border-radius:21px;background:${a.color};display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:17px;color:#070910;flex-shrink:0">${a.initials}</div>
+        <div style="flex:1"><div style="font-size:13px;font-weight:600;color:#fff;margin-bottom:3px">${a.name}</div><div style="font-size:10px;color:rgba(255,255,255,.3);font-family:'JetBrains Mono',monospace">${a.tasks} mission${a.tasks>1?'s':''} en cours</div></div>
+        <span style="font-size:9px;padding:3px 10px;border-radius:6px;font-family:'JetBrains Mono',monospace;${a.status==='dispo'?'background:rgba(200,255,0,.1);color:#C8FF00;border:1px solid rgba(200,255,0,.2)':'background:rgba(255,213,102,.1);color:#FFD166;border:1px solid rgba(255,213,102,.2)'}">${a.status==='dispo'?'DISPONIBLE':'EN MISSION'}</span>
+      </div>
+      ${myReports.map(r=>`<div style="background:#0c0e1c;border:1px solid #151520;border-radius:9px;padding:9px 12px;margin-bottom:6px;display:flex;align-items:center;gap:10px">
+        <span style="font-size:15px">${r.ico}</span>
+        <div style="flex:1;min-width:0"><div style="font-size:11px;font-weight:500;color:rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.title}</div><div style="font-size:9px;color:rgba(255,255,255,.28);font-family:'JetBrains Mono',monospace">${r.ref}</div></div>
+        <button onclick="openResolve(${r.id})" style="padding:5px 10px;border-radius:7px;background:rgba(200,255,0,.1);color:#C8FF00;border:1px solid rgba(200,255,0,.2);cursor:pointer;font-size:10px;font-weight:600;font-family:'DM Sans',sans-serif">Résoudre</button>
+      </div>`).join('')}
+    </div>`;
+  }).join('');
+}
+
+function renderList(){
+  if(page==='agents'){renderAgents();return;}
+  const data=getList();
+  const maxV=Math.max(...REPORTS.map(r=>r.votes),1);
+  const list=document.getElementById('list');
+  if(!data.length){list.innerHTML='<div class="empty-state">Aucune plainte dans cette catégorie.</div>';return;}
+  list.innerHTML=data.map((r,i)=>{
+    const sm=STATUS_META[r.status];
+    const cc=CAT_COL[r.cat];
+    const rk=i===0?'g':i===1?'s':i===2?'b':'';
+    const isOpen=expandedId===r.id;
+    const agent=AGENTS.find(a=>a.id===r.agentId);
+    const canAssign=['urgent','attente'].includes(r.status);
+    const canEsc=r.status!=='traite';
+    const canResolve=r.status!=='traite';
+    const canReject=['urgent','attente'].includes(r.status);
+    return `<div class="rc${isOpen?' expanded':''}" id="rc-${r.id}">
+      <div class="rc-top" onclick="toggleExpand(${r.id})">
+        <div class="rc-rank ${rk}">${i+1}</div>
+        <div class="rc-ico" style="background:${cc}18">${r.ico}</div>
+        <div class="rc-info">
+          <div class="rc-title">${r.title}</div>
+          <div class="rc-addr">📍 ${r.addr}</div>
+          <div class="rc-tags">
+            <span class="tag" style="background:${sm.bg};color:${sm.color};border:1px solid ${sm.border}">${sm.label}</span>
+            <span class="tag" style="background:rgba(255,255,255,.04);color:rgba(255,255,255,.3);border:1px solid #151520">${r.ref}</span>
+            ${agent?`<span class="tag" style="background:${agent.color}18;color:${agent.color};border:1px solid ${agent.color}33">👷 ${agent.name}</span>`:''}
+          </div>
+        </div>
+        <div class="rc-right">
+          <div class="vote-box"><div class="vote-n" style="color:${cc}">${r.votes}</div><div class="vote-l">signalements</div></div>
+        </div>
+      </div>
+      <div class="rc-bar"><div class="rc-bar-fill" style="width:${Math.round(r.votes/maxV*100)}%;background:${cc}"></div></div>
+      <div class="rc-expand">
+        <div class="exp-grid">
+          <div class="eg"><div class="eg-k">Référence</div><div class="eg-v" style="font-family:'JetBrains Mono',monospace;font-size:11px">${r.ref}</div></div>
+          <div class="eg"><div class="eg-k">Priorité</div><div class="eg-v">${r.priority}</div></div>
+          <div class="eg"><div class="eg-k">Agent</div><div class="eg-v">${agent?agent.name:'Non assigné'}</div></div>
+        </div>
+        <div class="exp-desc">${r.desc}</div>
+        <div class="exp-history">
+          <div class="eh-title">Historique</div>
+          ${r.history.map(h=>`<div class="eh-item"><div class="eh-dot"></div><div class="eh-txt">${h}</div></div>`).join('')}
+        </div>
+        <div class="exp-actions">
+          ${canAssign?`<button class="ea ea-primary" onclick="openAssign(${r.id})">✓ Assigner un agent</button>`:''}
+          ${canEsc?`<button class="ea ea-warn" onclick="openEscalade(${r.id})">⚡ Escalader</button>`:''}
+          ${canResolve?`<button class="ea ea-done" onclick="openResolve(${r.id})">✅ Marquer résolu</button>`:''}
+          ${canReject?`<button class="ea ea-danger" onclick="openReject(${r.id})">✕ Rejeter</button>`:''}
+          ${r.status==='traite'?`<button class="ea ea-ghost" disabled>✓ Incident clôturé</button>`:''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleExpand(id){expandedId=expandedId===id?null:id;renderList();}
+
+function renderAll(){
+  updateNavCounts();
+  renderSummary();
+  renderFilters();
+  renderList();
+}
+
+// NAV
+document.getElementById('nav').onclick=e=>{
+  const ni=e.target.closest('[data-page]');
+  if(!ni)return;
+  page=ni.dataset.page;
+  expandedId=null;catFilter='all';sort='votes';
+  document.querySelectorAll('.ni').forEach(n=>n.classList.toggle('on',n.dataset.page===page));
+  const titles={plaintes:'Réception des plaintes',en_cours:'Plaintes en cours',traite:'Plaintes résolues',agents:'Gestion des agents'};
+  document.getElementById('page-title').textContent=titles[page]||page;
+  renderAll();
+};
+
+renderAll();
+  // expose inline-handler functions
+  window.closeModal = closeModal;
+  window.confirmAssign = confirmAssign;
+  window.confirmEsc = confirmEsc;
+  window.confirmReject = confirmReject;
+  window.confirmResolve = confirmResolve;
+  window.openAssign = openAssign;
+  window.openEscalade = openEscalade;
+  window.openReject = openReject;
+  window.openResolve = openResolve;
+  window.selectAgent = selectAgent;
+  window.selectEsc = selectEsc;
+  window.toggleExpand = toggleExpand;
+})();
+</script>
+</body>
+</html>
